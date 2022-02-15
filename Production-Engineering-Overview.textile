@@ -1,8 +1,9 @@
-# Echipa
-
-***
+Echipa
 
 Curs
+
+***
+
 * Alina Eftenoiu
 * Catalina Focsa
 * Daniel Moldovan
@@ -11,8 +12,10 @@ Curs
 * Robert Poziumschi
 * Silvia Butan
 
-***
 Laborator
+
+***
+
 * Alina Eftenoiu
 * Catalina Focsa
 * Daniel Moldovan
@@ -21,7 +24,9 @@ Laborator
 * Robert Poziumschi
 * Silvia Butan
 
+Orar
+
 ***
-Orar laborator
-Grupa I Miercuri 10-12 Online
-Grupa II Vineri 10-12 Online
+Curs Joi 10-12 Online
+Laborator Grupa I Miercuri 10-12 Online
+Laborator Grupa II Vineri 10-12 Online
