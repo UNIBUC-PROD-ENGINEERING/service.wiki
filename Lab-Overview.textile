@@ -33,7 +33,7 @@ Overall laboratory objectives
 
 ***
 
-* Teams of 2-3 people  
+* Work in teams of 2-3 people  
 
 * Build a Software as a Service application exposing APIs to external clients 
  
