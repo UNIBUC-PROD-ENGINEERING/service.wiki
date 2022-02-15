@@ -16,4 +16,28 @@ Specify the project in column *Project*.
 
 * Setup local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md
 
-* 
+* Create a GitHub organization for your team in https://github.com/UNIBUC-PROD-ENGINEERING and add your team members in it. 
+
+* Create a Fork in your organization of the following code repository https://github.com/UNIBUC-PROD-ENGINEERING/service  
+
+Contribution model 
+
+Use trunk-based development (i.e. small feature branches and frequent PRs): https://launchdarkly.com/blog/introduction-to-trunk-based-development/  
+
+Use Git Pull Requests (PR) for ANY change to your application 
+
+For any change create a new (feature) branch 
+
+Commit all changes in your branch and create a pull request from it against “main” branch 
+
+Use clear commit messages:  
+
+e.g. [DOC] Added details to readme 
+
+e.g. [API] Added login feature 
+
+Keep as few commits as possible per PR  
+
+e.g. reduce all commits to 1 on your feature branch before merging the PR 
+
+Each PR must be reviewed and approved by at least one team member before merging 
