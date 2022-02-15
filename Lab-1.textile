@@ -14,6 +14,8 @@ Specify the project in column *Project*.
  
 * Throughout the semester, each team member will own and contribute to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed in in column *Contributions*.
 
+* Choose one of the two lab slots (preferably the same for the whole team) and add it in column *Lab Group(1 or 2)* as 1 or 2, where 1 is for Wednesdays 10-12, 2 for Thursdays 10-12.
+
 * Setup your local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md .
 
 * Create a GitHub organization for your team in "UNIBUC-PROD-ENGINEERING":https://github.com/UNIBUC-PROD-ENGINEERING and add your team members in it. 
