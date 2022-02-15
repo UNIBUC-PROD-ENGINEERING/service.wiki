@@ -25,7 +25,7 @@ Specify the project in column *Project*.
 ***
 
 
-Contribution model to git. A few guidelines
+Contribution model to git - a few guidelines
 
 * Use trunk-based development (i.e. small feature branches and frequent PRs): "introduction-to-trunk-based-development":https://launchdarkly.com/blog/introduction-to-trunk-based-development/   
 
