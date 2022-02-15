@@ -18,12 +18,14 @@ Specify the project in column *Project*.
 
 * Create a GitHub organization for your team in "UNIBUC-PROD-ENGINEERING":https://github.com/UNIBUC-PROD-ENGINEERING and add your team members in it. 
 
-* Create a Fork in your organization of the following repository https://github.com/UNIBUC-PROD-ENGINEERING/service  
+* Create a Fork in your organization of the following repository https://github.com/UNIBUC-PROD-ENGINEERING/service
+
+* Learn "git":https://www.atlassian.com/git/tutorials if you're not already familiar with it. If you are, please make sure you follow our guidelines
 
 ***
 
 
-Contribution model to "git":https://www.atlassian.com/git/tutorials - a few guidelines
+Contribution model to git - a few guidelines
 
 * Use trunk-based development (i.e. small feature branches and frequent PRs): "introduction-to-trunk-based-development/":https://launchdarkly.com/blog/introduction-to-trunk-based-development/   
 
