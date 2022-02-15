@@ -13,3 +13,7 @@ If you don't choose a team, you will be randomly assigned to one.
 Specify the project in column *Project*.
  
 * Throughout the semester, each team member will own and contribute to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed in.
+
+* Setup local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md
+
+* 
