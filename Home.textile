@@ -1,0 +1,9 @@
+Laboratory Project Overview 
+
+* Organise in teams of 2-3 people  
+
+* Build a Software as a Service application exposing APIs to external clients. 
+ 
+* Use SQL/NoSQL database for permanent storage. 
+
+* Expose API implementing different functionality 
