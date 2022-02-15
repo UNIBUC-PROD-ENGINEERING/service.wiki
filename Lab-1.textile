@@ -20,24 +20,26 @@ Specify the project in column *Project*.
 
 * Create a Fork in your organization of the following code repository https://github.com/UNIBUC-PROD-ENGINEERING/service  
 
-bq. Contribution model 
+***
 
-bq. Use trunk-based development (i.e. small feature branches and frequent PRs): https://launchdarkly.com/blog/introduction-to-trunk-based-development/  
 
-bq. Use Git Pull Requests (PR) for ANY change to your application 
+Contribution model to git
 
-bq. For any change create a new (feature) branch 
+* Use trunk-based development (i.e. small feature branches and frequent PRs): https://launchdarkly.com/blog/introduction-to-trunk-based-development/  
 
-bq. Commit all changes in your branch and create a pull request from it against “main” branch 
+* Use Git Pull Requests (PR) for ANY change to your application 
 
-bq. Use clear commit messages:  
+* For any change create a new (feature) branch 
 
-bq. e.g. [DOC] Added details to readme 
+* Commit all changes in your branch and create a pull request from it against the “main” branch 
 
-bq. e.g. [API] Added login feature 
+* Use clear commit messages:  
+** e.g. [DOC] Add details to Readme.md 
 
-bq. Keep as few commits as possible per PR  
+** e.g. [API] Add login feature 
 
-bq. e.g. reduce all commits to 1 on your feature branch before merging the PR 
+* Keep as few commits as possible per PR  
 
-bq. Each PR must be reviewed and approved by at least one team member before merging 
+* Reduce all commits to 1 on your feature branch before merging the PR 
+
+* Each PR must be reviewed and approved by at least one team member before merging 
