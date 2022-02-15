@@ -2,6 +2,8 @@ Laboratory Project Overview
 
 ***
 
+Overall laboratory objectives:
+
 * Organise in teams of 2-3 people  
 
 * Build a Software as a Service application exposing APIs to external clients. 
@@ -11,3 +13,24 @@ Laboratory Project Overview
 * Expose API implementing different functionality
 
 * No User Interface is strictly required. 
+
+How: 
+
+* Implemented in Java + Spring Boot 
+
+* Packaged as a Docker image 
+
+* Local test environment using docker compose 
+
+Tasks
+
+***
+
+* Organise in teams of 2-3 people. Add the team you're in here <link>.
+If you don't choose a team, you will be randomly assigned to one team.
+
+* Choose your team project. You will be working on this project for the whole semester.
+Add the project in here <link>.
+ 
+
+Each team member must own and contribute to a distinct piece/feature of the project/application.  
