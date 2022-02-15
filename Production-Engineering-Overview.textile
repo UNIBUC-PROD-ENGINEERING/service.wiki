@@ -2,24 +2,26 @@
 
 ***
 
-## Curs
-* * Alina Eftenoiu
-* * Catalina Focsa
-* * Daniel Moldovan
-* * Ionut Margelatu
-* * Razvan Burlacioiu
-* * Robert Poziumschi
-* * Silvia Butan
+Curs
+* Alina Eftenoiu
+* Catalina Focsa
+* Daniel Moldovan
+* Ionut Margelatu
+* Razvan Burlacioiu
+* Robert Poziumschi
+* Silvia Butan
 
 ***
-## Laborator
-* * Alina Eftenoiu
-* * Catalina Focsa
-* * Daniel Moldovan
-* * Ionut Margelatu
-* * Razvan Burlacioiu
-* * Robert Poziumschi
-* * Silvia Butan
+Laborator
+* Alina Eftenoiu
+* Catalina Focsa
+* Daniel Moldovan
+* Ionut Margelatu
+* Razvan Burlacioiu
+* Robert Poziumschi
+* Silvia Butan
 
 ***
-## Orar laborator
+Orar laborator
+Grupa I Mie 10-12 Online
+Grupa II Vineri 10-12 Online
