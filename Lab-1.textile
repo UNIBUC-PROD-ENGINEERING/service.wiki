@@ -23,7 +23,7 @@ Specify the project in column *Project*.
 ***
 
 
-Contribution model to git
+Contribution model to "git":https://www.atlassian.com/git/tutorials
 
 * Use trunk-based development (i.e. small feature branches and frequent PRs): "introduction-to-trunk-based-development/":https://launchdarkly.com/blog/introduction-to-trunk-based-development/   
 
