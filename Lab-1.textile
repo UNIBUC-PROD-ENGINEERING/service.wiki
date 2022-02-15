@@ -14,7 +14,7 @@ Specify the project in column *Project*.
  
 * Throughout the semester, each team member will own and contribute to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed in in section *Contributions*.
 
-* Setup local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md
+* Setup your local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md
 
 * Create a GitHub organization for your team in https://github.com/UNIBUC-PROD-ENGINEERING and add your team members in it. 
 
