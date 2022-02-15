@@ -41,7 +41,7 @@ Overall laboratory objectives
 
 * Expose API implementing different functionality
 
-* No User Interface is strictly required
+* User Interface is not strictly required
 
 
 How
