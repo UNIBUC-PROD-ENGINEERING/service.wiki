@@ -16,7 +16,7 @@ Specify the project in column *Project*.
 
 * Setup your local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md .
 
-* Create a GitHub organization for your team in https://github.com/UNIBUC-PROD-ENGINEERING and add your team members in it. 
+* Create a GitHub organization for your team in "UNIBUC-PROD-ENGINEERING":https://github.com/UNIBUC-PROD-ENGINEERING and add your team members in it. 
 
 * Create a Fork in your organization of the following repository https://github.com/UNIBUC-PROD-ENGINEERING/service  
 
