@@ -20,7 +20,7 @@ Specify the project in column *Project*.
 
 * Create a Fork in your organization of the following code repository https://github.com/UNIBUC-PROD-ENGINEERING/service  
 
-Contribution model 
+bq. Contribution model 
 
 Use trunk-based development (i.e. small feature branches and frequent PRs): https://launchdarkly.com/blog/introduction-to-trunk-based-development/  
 
