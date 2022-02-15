@@ -1,7 +1,5 @@
 Echipa
 
-Curs
-
 ***
 
 * Alina Eftenoiu
@@ -13,8 +11,6 @@ Curs
 * Silvia Butan
 
 Laborator
-
-***
 
 * Alina Eftenoiu
 * Catalina Focsa
