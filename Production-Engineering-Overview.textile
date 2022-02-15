@@ -2,23 +2,23 @@ Echipa
 
 ***
 
-* Alina Eftenoiu
-* Catalina Focsa
-* Daniel Moldovan
-* Ionut Margelatu
-* Razvan Burlacioiu
-* Robert Poziumschi
-* Silvia Butan
+* "Alina Eftenoiu":eftenoiu@adobe.com
+* "Catalina Focsa":focsa@adobe.com
+* "Daniel Moldovan":dmoldova@adobe.com
+* "Ionut Margelatu":imargela@adobe.com
+* "Razvan Burlacioiu":burlacio@adobe.com
+* "Robert Poziumschi":poziumsc@adobe.com
+* "Silvia Butan":butan@adobe.com
 
 Laborator
 
-* Alina Eftenoiu
-* Catalina Focsa
-* Daniel Moldovan
-* Ionut Margelatu
-* Razvan Burlacioiu
-* Robert Poziumschi
-* Silvia Butan
+* "Alina Eftenoiu":eftenoiu@adobe.com
+* "Catalina Focsa":focsa@adobe.com
+* "Daniel Moldovan":dmoldova@adobe.com
+* "Ionut Margelatu":imargela@adobe.com
+* "Razvan Burlacioiu":burlacio@adobe.com
+* "Robert Poziumschi":poziumsc@adobe.com
+* "Silvia Butan":butan@adobe.com
 
 Orar
 
