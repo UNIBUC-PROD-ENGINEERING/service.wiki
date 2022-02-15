@@ -1,0 +1,54 @@
+Team
+
+***
+
+Course
+
+* "Alina Eftenoiu":eftenoiu@adobe.com
+* "Catalina Focsa":focsa@adobe.com
+* "Daniel Moldovan":dmoldova@adobe.com
+* "Ionut Margelatu":imargela@adobe.com
+* "Razvan Burlacioiu":burlacio@adobe.com
+* "Robert Poziumschi":poziumsc@adobe.com
+* "Silvia Butan":butan@adobe.com
+
+Lab
+
+* "Alina Eftenoiu":eftenoiu@adobe.com
+* "Catalina Focsa":focsa@adobe.com
+* "Daniel Moldovan":dmoldova@adobe.com
+* "Ionut Margelatu":imargela@adobe.com
+* "Razvan Burlacioiu":burlacio@adobe.com
+* "Robert Poziumschi":poziumsc@adobe.com
+* "Silvia Butan":butan@adobe.com
+
+Schedule
+
+***
+Course Thursdays 10-12 Online
+Laboratory Group I Wednesdays 10-12 Online
+Laboratory Group II Fridays 10-12 Online
+
+Overall laboratory objectives
+
+***
+
+* Teams of 2-3 people  
+
+* Build a Software as a Service application exposing APIs to external clients. 
+ 
+* Use SQL/NoSQL database for permanent storage. 
+
+* Expose API implementing different functionality
+
+* No User Interface is strictly required. 
+
+How
+
+***
+
+* Implemented in Java + Spring Boot 
+
+* Packaged as a Docker image 
+
+* Local test environment using docker compose 
