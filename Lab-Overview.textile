@@ -52,4 +52,4 @@ How
 
 * Packaged as a Docker image 
 
-* Tested in a local environment using "docker compose":https://docs.docker.com/engine/reference/commandline/compose/ 
+* Tested in a local environment using docker compose 
