@@ -35,7 +35,6 @@ Contribution model to git
 
 * Use clear commit messages:  
 ** e.g. [DOC] Add details to Readme.md 
-
 ** e.g. [API] Add login feature 
 
 * Keep as few commits as possible per PR  
