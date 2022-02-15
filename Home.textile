@@ -6,4 +6,6 @@ Laboratory Project Overview
  
 * Use SQL/NoSQL database for permanent storage. 
 
-* Expose API implementing different functionality 
+* Expose API implementing different functionality
+
+* No User Interface is strictly required. 
