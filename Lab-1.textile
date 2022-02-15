@@ -22,22 +22,22 @@ Specify the project in column *Project*.
 
 bq. Contribution model 
 
-Use trunk-based development (i.e. small feature branches and frequent PRs): https://launchdarkly.com/blog/introduction-to-trunk-based-development/  
+bq. Use trunk-based development (i.e. small feature branches and frequent PRs): https://launchdarkly.com/blog/introduction-to-trunk-based-development/  
 
-Use Git Pull Requests (PR) for ANY change to your application 
+bq. Use Git Pull Requests (PR) for ANY change to your application 
 
-For any change create a new (feature) branch 
+bq. For any change create a new (feature) branch 
 
-Commit all changes in your branch and create a pull request from it against “main” branch 
+bq. Commit all changes in your branch and create a pull request from it against “main” branch 
 
-Use clear commit messages:  
+bq. Use clear commit messages:  
 
-e.g. [DOC] Added details to readme 
+bq. e.g. [DOC] Added details to readme 
 
-e.g. [API] Added login feature 
+bq. e.g. [API] Added login feature 
 
-Keep as few commits as possible per PR  
+bq. Keep as few commits as possible per PR  
 
-e.g. reduce all commits to 1 on your feature branch before merging the PR 
+bq. e.g. reduce all commits to 1 on your feature branch before merging the PR 
 
-Each PR must be reviewed and approved by at least one team member before merging 
+bq. Each PR must be reviewed and approved by at least one team member before merging 
