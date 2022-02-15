@@ -1,4 +1,4 @@
-Laboratory Project Overview 
+Lab Overview 
 
 ***
 
@@ -22,7 +22,7 @@ How:
 
 * Local test environment using docker compose 
 
-Tasks
+Lab 1 Tasks
 
 ***
 
