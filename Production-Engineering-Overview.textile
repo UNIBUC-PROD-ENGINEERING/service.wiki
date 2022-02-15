@@ -3,23 +3,23 @@
 ***
 
 ## Curs
-* Alina Eftenoiu
-* Catalina Focsa
-* Daniel Moldovan
-* Ionut Margelatu
-* Razvan Burlacioiu
-* Robert Poziumschi
-* Silvia Butan
+* * Alina Eftenoiu
+* * Catalina Focsa
+* * Daniel Moldovan
+* * Ionut Margelatu
+* * Razvan Burlacioiu
+* * Robert Poziumschi
+* * Silvia Butan
 
 ***
 ## Laborator
-* Alina Eftenoiu
-* Catalina Focsa
-* Daniel Moldovan
-* Ionut Margelatu
-* Razvan Burlacioiu
-* Robert Poziumschi
-* Silvia Butan
+* * Alina Eftenoiu
+* * Catalina Focsa
+* * Daniel Moldovan
+* * Ionut Margelatu
+* * Razvan Burlacioiu
+* * Robert Poziumschi
+* * Silvia Butan
 
 ***
 ## Orar laborator
