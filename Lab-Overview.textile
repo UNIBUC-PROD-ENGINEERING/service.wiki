@@ -26,8 +26,8 @@ Schedule
 
 ***
 * Course - Thursdays 10-12 Online
-* Laboratory  - Group I - Wednesdays 10-12 Online
-* Laboratory - Group II - Fridays 10-12 Online
+* Lab - Group I - Wednesdays 10-12 Online
+* Lab - Group II - Fridays 10-12 Online
 
 Overall laboratory objectives
 
