@@ -37,23 +37,28 @@ Just place the caret at the class definition for which you want to create the te
 
 Example
 ```
+package ro.unibuc.hello;
 
-    package ro.unibuc.hello.dto;
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+import org.springframework.boot.test.context.SpringBootTest;
+import ro.unibuc.hello.dto.Greeting;
 
-    import org.junit.Test;
-    import org.junit.jupiter.api.Assertions;
+import static org.junit.jupiter.api.Assertions;
 
-    import static org.junit.jupiter.api.Assertions.assertEquals;
+@SpringBootTest
+class GreetingTests {
+    Greeting myGreeting = new Greeting(1, "John");
 
-    class GreetingTests {
-
-        Greeting myGreeting = new Greeting(1, "John");
-
-        @Test
-        public void testID(){
-            assertEquals(3, myGreeting.getmyid());
-        }
+    @Test
+    void test_content(){
+        Assertions.assertSame("John", myGreeting.getContent());
     }
+    @Test
+    void test_id(){
+        Assertions.assertEquals(1, myGreeting.getId());
+    }
+}
 
 ```
 
