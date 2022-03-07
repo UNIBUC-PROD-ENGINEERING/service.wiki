@@ -12,13 +12,13 @@ Open the _build.gradle_ file and configure it for JUnit.
 * add the following section
 
 
-`    
+```    
 
     test {
        useJUnitPlatform()
     }
 
-`
+```
 
 * to the **dependencies** section, add
 
