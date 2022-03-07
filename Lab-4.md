@@ -81,6 +81,7 @@ What do you see? How much coverage do your current tests have?
 # Write more tests
 
 Identify which test cases you might have missed, implement them.
+
 Repeat until you've got a coverage of more than 80%.
 
 Useful Resources: 
