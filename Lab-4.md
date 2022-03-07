@@ -28,6 +28,7 @@ Just place the caret at the class definition for which you want to create the te
 
 Example
 ``
+
 package ro.unibuc.hello.dto;
 
 import org.junit.Test;
@@ -44,5 +45,6 @@ class GreetingTest {
         Assertions.assertEquals(3, myGreeting.getmyid());
     }
 }
+
 ``
 
