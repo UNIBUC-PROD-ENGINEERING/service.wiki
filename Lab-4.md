@@ -29,22 +29,22 @@ Just place the caret at the class definition for which you want to create the te
 Example
 ``
 
-package ro.unibuc.hello.dto;
+    package ro.unibuc.hello.dto;
 
-import org.junit.Test;
-import org.junit.jupiter.api.Assertions;
+    import org.junit.Test;
+    import org.junit.jupiter.api.Assertions;
 
-import static org.junit.jupiter.api.Assertions.*;
+    import static org.junit.jupiter.api.Assertions.assertEquals;
 
-class GreetingTest {
+    class GreetingTest {
 
-    private Greeting myGreeting = new Greeting(1, "John");
+        Greeting myGreeting = new Greeting(1, "John");
 
-    @Test
-    public void testID(){
-        Assertions.assertEquals(3, myGreeting.getmyid());
+        @Test
+        public void testID(){
+            assertEquals(3, myGreeting.getmyid());
+        }
     }
-}
 
 ``
 
