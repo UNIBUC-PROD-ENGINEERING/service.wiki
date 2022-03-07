@@ -82,4 +82,4 @@ Repeat until you've got a coverage of more than 80%.
 
 Useful Resources: 
 * https://www.jetbrains.com/help/idea/tests-in-ide.html
-* https://www.guru99.com/test-coverage-in-software-testing.html#1
+* https://www.guru99.com/test-coverage-in-software-testing.html
