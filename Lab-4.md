@@ -78,6 +78,7 @@ In Software testing, test coverage is a metric that measures the amount of testi
 In simple terms, it shows you how much of your code you exercised by running the current tests.
 
 Run tests with coverage from Run -> Run 'Tests in ... with Coverage'
+
 What do you see? How much coverage do your current tests have?
 
 # Write more tests
