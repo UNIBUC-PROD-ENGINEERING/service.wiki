@@ -27,7 +27,7 @@ In IntelliJ, you can create a test class directly from the source code.
 Just place the caret at the class definition for which you want to create the test, press Alt+Enter, and then select Create Test.
 
 Example
-`
+``
 package ro.unibuc.hello.dto;
 
 import org.junit.Test;
@@ -44,5 +44,5 @@ class GreetingTest {
         Assertions.assertEquals(3, myGreeting.getmyid());
     }
 }
-`
+``
 
