@@ -57,3 +57,9 @@ Example
 
 ```
 
+# Run tests
+# Explore test results and fix failed test cases
+# Run with coverage
+# Write more tests
+
+
