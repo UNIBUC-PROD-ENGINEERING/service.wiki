@@ -2,7 +2,20 @@ Testing
 
 IntelliJ IDEA works with multiple testing frameworks, one of them being JUnit.
 
+* Prepare your project for testing. Open the _build.gradle_ file and in it:
+
+** add the following section
+
+test {
+useJUnitPlatform()
+}
+
+** to the **dependencies** section, add
+
+testImplementation 'org.junit.jupiter:junit-jupiter-api:5.3.1'
+testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.3.1'
+
 In IntelliJ, you can create a test class directly from the source code.
-Just place the caret at the class definition for which you want to create the test, press Alt+Enter, and select Create Test.
+Just place the caret at the class definition for which you want to create the test, press Alt+Enter, and then select Create Test.
 
 For more instructions, follow https://www.jetbrains.com/help/idea/create-tests.html
