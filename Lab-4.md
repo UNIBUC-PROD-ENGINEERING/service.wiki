@@ -5,7 +5,7 @@ IntelliJ IDEA works with multiple testing frameworks, one of them being JUnit.
 In this lab, you'll implement a couple of unit tests for your project using JUnit so that the test coverage is more than 70%.
 
  
-# Prepare your project for testing 
+## Prepare your project for testing 
 Open the _build.gradle_ file and configure it for JUnit.
 
 * add the following section
