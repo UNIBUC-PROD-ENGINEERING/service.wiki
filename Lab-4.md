@@ -21,7 +21,9 @@ useJUnitPlatform()
 
 `testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.3.1'`
 
+# Create tests
+
 In IntelliJ, you can create a test class directly from the source code.
 Just place the caret at the class definition for which you want to create the test, press Alt+Enter, and then select Create Test.
 
-For more instructions, follow https://www.jetbrains.com/help/idea/create-tests.html
+For more instructions, please follow https://www.jetbrains.com/help/idea/create-tests.html
