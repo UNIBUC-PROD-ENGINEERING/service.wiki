@@ -26,4 +26,23 @@ useJUnitPlatform()
 In IntelliJ, you can create a test class directly from the source code.
 Just place the caret at the class definition for which you want to create the test, press Alt+Enter, and then select Create Test.
 
-For more instructions, please follow https://www.jetbrains.com/help/idea/create-tests.html
+Example
+`
+package ro.unibuc.hello.dto;
+
+import org.junit.Test;
+import org.junit.jupiter.api.Assertions;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class GreetingTest {
+
+    private Greeting myGreeting = new Greeting(1, "John");
+
+    @Test
+    public void testID(){
+        Assertions.assertEquals(3, myGreeting.getmyid());
+    }
+}
+`
+
