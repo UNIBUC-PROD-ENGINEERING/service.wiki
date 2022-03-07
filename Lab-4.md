@@ -66,8 +66,10 @@ Select the module/package and launch the "Run Context Configuration" action. By 
 
 # Explore test results and fix failed test cases
 
-After running the tests, you'll be able to see a detailed overview of which tests failed and why if any.
+After running the tests, you'll be able to see a detailed overview of which tests failed and why, if any.
+
 In the Event log tab, you'll be able to see how many tests failed and how many have passed.
+
 Fix the failed tests.
 
 # Run with coverage
