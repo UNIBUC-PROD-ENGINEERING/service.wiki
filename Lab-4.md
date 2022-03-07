@@ -45,7 +45,7 @@ Example
 
     import static org.junit.jupiter.api.Assertions.assertEquals;
 
-    class GreetingTest {
+    class GreetingTests {
 
         Greeting myGreeting = new Greeting(1, "John");
 
