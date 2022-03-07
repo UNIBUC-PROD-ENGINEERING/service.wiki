@@ -9,8 +9,6 @@ IntelliJ IDEA works with multiple testing frameworks, one of them being JUnit.
 test {
 useJUnitPlatform()
 }
-***
-
 
 -> to the **dependencies** section, add
 
