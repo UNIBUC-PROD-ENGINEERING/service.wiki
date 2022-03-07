@@ -44,8 +44,6 @@ import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 import ro.unibuc.hello.dto.Greeting;
 
-import static org.junit.jupiter.api.Assertions;
-
 @SpringBootTest
 class GreetingTests {
     Greeting myGreeting = new Greeting(1, "John");
