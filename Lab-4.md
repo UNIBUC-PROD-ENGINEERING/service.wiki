@@ -58,6 +58,9 @@ Example
 ```
 
 # Run tests
+
+Select the module/package and launch the "Run Context Configuration" action. By default, it is mapped to Ctrl+Shift+F10 or ⌃⇧R.
+
 # Explore test results and fix failed test cases
 # Run with coverage
 # Write more tests
