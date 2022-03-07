@@ -22,13 +22,13 @@ Open the _build.gradle_ file and configure it for JUnit.
 
 * to the **dependencies** section, add
 
-``
+```
 
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.3.1'
 
     testRuntimeOnly 'org.junit.jupiter:junit-jupiter-engine:5.3.1'
 
-``
+```
 
 # Create tests
 
@@ -36,7 +36,7 @@ In IntelliJ, you can create a test class directly from the source code.
 Just place the caret at the class definition for which you want to create the test, press Alt+Enter, and then select Create Test.
 
 Example
-``
+```
 
     package ro.unibuc.hello.dto;
 
@@ -55,5 +55,5 @@ Example
         }
     }
 
-``
+```
 
