@@ -71,6 +71,10 @@ In the Event log tab, you'll be able to see how many tests failed and how many h
 Fix the failed tests.
 
 # Run with coverage
+
+Run tests with coverage from Run -> Run 'Tests in ... with Coverage'
+What do you see?
+
 # Write more tests
 
 
