@@ -3,7 +3,7 @@
 In this lab, you'll implement a couple of unit tests for your project.
 Overall, your test coverage will have to be >70%.
 
-IntelliJ IDEA works with multiple testing frameworks, one of them being JUnit and it is what you'll be using today.
+IntelliJ IDEA works with multiple testing frameworks, one of them being JUnit and this is what you'll be using today.
 
  
 # Prepare your project for testing 
