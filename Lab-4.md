@@ -1,7 +1,7 @@
 # Overview
 
 In this lab, you'll implement a couple of unit tests for your project.
-Overall, your test coverage will have to be >70%.
+Overall, your test coverage will have to be >80%.
 
 IntelliJ IDEA works with multiple testing frameworks, one of them being JUnit and this is what you'll be using today.
 
@@ -73,8 +73,10 @@ Fix the failed tests.
 # Run with coverage
 
 Run tests with coverage from Run -> Run 'Tests in ... with Coverage'
-What do you see?
+What do you see? How much coverage do your current tests have?
 
 # Write more tests
 
+Identify which test cases you might have missed, implement them.
+Repeat until you've got a coverage of more than 80%.
 
