@@ -9,7 +9,7 @@ IntelliJ IDEA works with multiple testing frameworks, one of them being JUnit an
 # Prepare your project for testing 
 Open the _build.gradle_ file and configure it for JUnit.
 
-* add the following section
+* Make sure you have the following section
 
 
 ```    
@@ -20,7 +20,7 @@ Open the _build.gradle_ file and configure it for JUnit.
 
 ```
 
-* to the **dependencies** section, add
+* To the **dependencies** section, add
 
 ```
 
