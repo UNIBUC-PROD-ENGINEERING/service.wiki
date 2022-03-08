@@ -85,7 +85,7 @@ What do you see? How much coverage do your current tests have?
 
 Identify which test cases you might have missed, implement them.
 
-Repeat until you've got a coverage of more than 80%.
+Repeat until you've got a coverage of more than 80% (classes, methods, lines).
 
 
 ***
