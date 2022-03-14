@@ -96,7 +96,17 @@ class HelloWorldServiceTestIT {
 ```
 
 
-# Integration Testing using other frameworks (Cucumber)
+# Cucumber Spring Integration
+
+Cucumber is a very powerful testing framework, which enables developers to write high-level use cases in plain text that can be verified by non-technical stakeholders, and turn them into executable tests, written in a language called Gherkin.
+
+* Set-up framework dependencies
+```
+runtimeOnly "org.junit.vintage:junit-vintage-engine:5.8.2"
+testImplementation 'io.cucumber:cucumber-java:6.8.0'
+testImplementation 'io.cucumber:cucumber-junit:6.8.0'
+testImplementation 'io.cucumber:cucumber-spring:6.8.0'
+```
 
 ***
 
