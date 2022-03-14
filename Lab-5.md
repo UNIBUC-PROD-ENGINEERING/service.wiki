@@ -47,6 +47,55 @@ class HelloWorldServiceTestIT {
 }
 ```
 
+To make integration testing easy to automate, we should consider leveraging the mocking support provided by Spring Boot Test:
+
+`@MockBean` creates a Mock for a specific layer: service/repository/etc, which can be used to bypass the call to the actual component:
+
+```
+package ro.unibuc.hello.service;
+
+import org.junit.jupiter.api.Assertions;
+import org.junit.jupiter.api.Test;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.mock.mockito.MockBean;
+
+import ro.unibuc.hello.data.InformationEntity;
+import ro.unibuc.hello.data.InformationRepository;
+import ro.unibuc.hello.dto.Greeting;
+
+import static org.mockito.Mockito.when;
+
+@SpringBootTest
+class HelloWorldServiceTestIT {
+
+    @MockBean
+    InformationRepository mockInformationRepository;
+
+    @Autowired
+    HelloWorldService helloWorldService;
+
+    @Test
+    void test_buildGreetingFromInfo_returnsGreetingWithInformation() {
+        // Arrange
+        String title = "Overview";
+
+        InformationEntity informationEntity = new InformationEntity(title, "other description");
+
+        when(mockInformationRepository.findByTitle(title)).thenReturn(informationEntity);
+
+        // Act
+        Greeting greeting = helloWorldService.buildGreetingFromInfo(title);
+
+        // Assert
+        Assertions.assertEquals(1, greeting.getId());
+        Assertions.assertEquals("Overview : other description!", greeting.getContent());
+    }
+}
+```
+
+
 # Integration Testing using other frameworks (Cucumber)
 
 ***
