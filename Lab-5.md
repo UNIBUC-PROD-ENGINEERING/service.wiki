@@ -126,6 +126,8 @@ Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 * Set-up JMeter
 https://dev.to/hitjethva/how-to-install-apache-jmeter-on-ubuntu-20-04-2di9
 
+If you have issues with JMeter GUI try to switch the look and feel to **System** from _Options -> Look and feel -> System_;
+
 * JMeter terminology:
 
 **Test Plan** = root element of JMeter;
