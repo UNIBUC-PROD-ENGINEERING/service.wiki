@@ -11,17 +11,6 @@ Additional setup is required for this:
 `@SpringBootTest` annotation is used when we need to bootstrap the entire container. The annotation works by creating the ApplicationContext that will be utilized in our tests. This means we can `@Autowire` any bean that's picked up by component scanning into our test:
 
 ```
-package ro.unibuc.hello.service;
-
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-
-import ro.unibuc.hello.data.InformationRepository;
-import ro.unibuc.hello.dto.Greeting;
-
 @SpringBootTest
 class HelloWorldServiceTestIT {
 
@@ -52,21 +41,6 @@ To make integration testing easy to automate, we should consider leveraging the 
 `@MockBean` creates a Mock for a specific layer: service/repository/etc, which can be used to bypass the call to the actual component:
 
 ```
-package ro.unibuc.hello.service;
-
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
-
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
-
-import ro.unibuc.hello.data.InformationEntity;
-import ro.unibuc.hello.data.InformationRepository;
-import ro.unibuc.hello.dto.Greeting;
-
-import static org.mockito.Mockito.when;
-
 @SpringBootTest
 class HelloWorldServiceTestIT {
 
@@ -94,7 +68,6 @@ class HelloWorldServiceTestIT {
     }
 }
 ```
-
 
 # Cucumber Spring Integration
 
