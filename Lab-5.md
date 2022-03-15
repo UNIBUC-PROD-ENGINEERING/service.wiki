@@ -123,9 +123,12 @@ Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
 # Performance tests - Testing the Java API with JMeter
 
+* Set-up JMeter
+https://dev.to/hitjethva/how-to-install-apache-jmeter-on-ubuntu-20-04-2di9
 
 
-# Assignment requirements
+# Assignment requirements:
+* Implement 5 integration tests and 5 performance tests for you application.
 
 ***
 
