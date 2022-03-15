@@ -84,7 +84,7 @@ testImplementation 'io.cucumber:cucumber-spring:6.8.0'
 ```
 * Configuration
 
-Write a Scenario using Gherkin steps
+Write a Scenario using Gherkin steps:
 ```
 Feature: greeting is displayed on hello-world
   Scenario: client makes call to GET /hello-world
@@ -93,7 +93,7 @@ Feature: greeting is displayed on hello-world
     And the client receives response Hello, Stranger!
 ```
 
-Tell Cucumber where the scenario is placed.
+Tell Cucumber where the scenario is placed:
 
 ```
 @RunWith(Cucumber.class)
@@ -102,14 +102,21 @@ public class HelloWorldE2E {
 }
 ```
 
-Write Step Definitions for the scenario
+Write Step Definitions for the scenario:
 ```
+@CucumberContextConfiguration
+@SpringBootTest()
+public class HelloWorldSteps {
+
+    ....
+
     @Given("^the client calls /hello-world")
     public void the_client_issues_GET_hello() {
         executeGet("http://localhost:8080/hello-world");
     }
   
     ....
+}
 ```
 
 Run the test `HelloWorldE2E` and check if scenario reported as passing,
