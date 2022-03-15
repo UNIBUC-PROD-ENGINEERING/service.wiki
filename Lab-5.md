@@ -126,9 +126,23 @@ Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 * Set-up JMeter
 https://dev.to/hitjethva/how-to-install-apache-jmeter-on-ubuntu-20-04-2di9
 
+* JMeter terminology:
+
+**Test Plan** = root element of JMeter;
+
+**Thread Groups** = entry points for all of the tests;
+
+ _A Test Plan can contain several Thread Groups and all these thread groups in the test plan can run concurrently by default._
+
+**Sampler controllers** = components that can be used to send the request to the server and wait for the response. These include HTTP, FTP, JDBC, LDAP, and so on; 
+
+**Listeners** = components that can gather results and show the summary reports. They allow you to save the data either in XML or CSV format;
+
+* Define performance tests  
+
 
 # Assignment requirements:
-* Implement 5 integration tests and 5 performance tests for you application.
+* Implement 5 integration tests and 5 performance tests for you application. Explore test results and fix any failed test cases.
 
 ***
 
