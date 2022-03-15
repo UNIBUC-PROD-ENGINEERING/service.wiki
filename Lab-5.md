@@ -146,6 +146,8 @@ Use the JMeter terminology and find more information in the documentation: https
 
 ![Screen Shot 2022-03-15 at 18 16 40](https://user-images.githubusercontent.com/61543799/158423444-4153d0f1-a6fa-4749-962a-4f8e35cbe72d.png)
 
+* There are other tools that can be used for performance testing (such as **Gatling**: https://github.com/gatling/gatling). You can use any tool you are familiar with or you find more intuitive.
+
 # Assignment requirements:
 * Implement 5 integration tests and 5 performance tests for you application. Explore test results and fix any failed test cases.
 
