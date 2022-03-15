@@ -93,6 +93,15 @@ Feature: greeting is displayed on hello-world
     And the client receives response Hello, Stranger!
 ```
 
+Tell Cucumber where the scenario is placed.
+
+```
+@RunWith(Cucumber.class)
+@CucumberOptions(features = "src/test/resources")
+public class HelloWorldE2E {
+}
+```
+
 Write Step Definitions for the scenario
 ```
     @Given("^the client calls /hello-world")
@@ -103,7 +112,7 @@ Write Step Definitions for the scenario
     ....
 ```
 
-Run the test and check if scenario reported as passing,
+Run the test `HelloWorldE2E` and check if scenario reported as passing,
 
 ***
 
