@@ -121,7 +121,9 @@ public class HelloWorldSteps {
 
 Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
-# Performance tests
+# Performance tests - Testing the Java API with JMeter
+
+
 
 # Assignment requirements
 
@@ -129,3 +131,5 @@ Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
 Useful Resources: 
 * https://spring.io/guides/gs/testing-web/
+* https://cucumber.io/docs/guides/10-minute-tutorial/
+* https://medium.com/bb-tutorials-and-thoughts/how-to-do-performance-testing-for-the-java-api-with-jmeter-e72e163f4e7c
