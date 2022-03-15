@@ -138,7 +138,9 @@ https://dev.to/hitjethva/how-to-install-apache-jmeter-on-ubuntu-20-04-2di9
 
 **Listeners** = components that can gather results and show the summary reports. They allow you to save the data either in XML or CSV format;
 
-* Define performance tests  
+* Define performance tests: 
+
+Use the JMeter terminology and find more information in the documentation: https://jmeter.apache.org/usermanual/get-started.html   
 
 ![Screen Shot 2022-03-15 at 18 16 40](https://user-images.githubusercontent.com/61543799/158423444-4153d0f1-a6fa-4749-962a-4f8e35cbe72d.png)
 
