@@ -121,6 +121,10 @@ public class HelloWorldSteps {
 
 Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
+# Performance tests
+
+# Assignment requirements
+
 ***
 
 Useful Resources: 
