@@ -119,7 +119,7 @@ public class HelloWorldSteps {
 }
 ```
 
-Run the test `HelloWorldE2E` and check if scenario reported as passing,
+Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
 ***
 
