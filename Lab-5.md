@@ -140,6 +140,7 @@ https://dev.to/hitjethva/how-to-install-apache-jmeter-on-ubuntu-20-04-2di9
 
 * Define performance tests  
 
+![Screen Shot 2022-03-15 at 18 16 40](https://user-images.githubusercontent.com/61543799/158423444-4153d0f1-a6fa-4749-962a-4f8e35cbe72d.png)
 
 # Assignment requirements:
 * Implement 5 integration tests and 5 performance tests for you application. Explore test results and fix any failed test cases.
