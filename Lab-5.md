@@ -83,8 +83,21 @@ testImplementation 'io.cucumber:cucumber-junit:6.8.0'
 testImplementation 'io.cucumber:cucumber-spring:6.8.0'
 ```
 * Configuration
-  - Cucumber Step Definitions
-* 
+Gherkin steps
+```
+Feature: greeting is displayed on hello-world
+  Scenario: client makes call to GET /hello-world
+    When the client calls /hello-world
+    Then the client receives status code of 200
+    And the client receives response Hello, Stranger!
+```
+Step Definitions
+```
+    @Given("^the client calls /hello-world")
+    public void the_client_issues_GET_hello() {
+        executeGet("http://localhost:8080/hello-world");
+    }
+```
 
 ***
 
