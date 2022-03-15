@@ -11,11 +11,12 @@ Additional setup is required for this:
 `@SpringBootTest` annotation is used when we need to bootstrap the entire container. The annotation works by creating the ApplicationContext that will be utilized in our tests. This means we can `@Autowire` any bean that's picked up by component scanning into our test:
 
 ```
+// integration between two components: informationRepository and helloWorldService
 @SpringBootTest
 class HelloWorldServiceTestIT {
 
     @Autowired
-    InformationRepository mockInformationRepository;
+    InformationRepository informationRepository;
 
     @Autowired
     HelloWorldService helloWorldService;
@@ -41,6 +42,7 @@ To make integration testing easy to automate, we should consider leveraging the 
 `@MockBean` creates a Mock for a specific layer: service/repository/etc, which can be used to bypass the call to the actual component:
 
 ```
+// integration between framework and a developed component - helloWorldService 
 @SpringBootTest
 class HelloWorldServiceTestIT {
 
