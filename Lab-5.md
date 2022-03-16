@@ -123,7 +123,7 @@ Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
 # Performance tests - Testing the Java API with JMeter
 
-* Set-up JMeter
+1. Set-up JMeter
 https://dev.to/hitjethva/how-to-install-apache-jmeter-on-ubuntu-20-04-2di9
 
 If you have issues with JMeter GUI try to switch the look and feel to **System** from _Options -> Look and feel -> System_;
@@ -140,7 +140,7 @@ If you have issues with JMeter GUI try to switch the look and feel to **System**
 
 **Listeners** = components that can gather results and show the summary reports. They allow you to save the data either in XML or CSV format;
 
-* Define performance tests: 
+2. Define performance tests: 
 
 Use the JMeter terminology and find more information in the documentation: https://jmeter.apache.org/usermanual/get-started.html   
 
