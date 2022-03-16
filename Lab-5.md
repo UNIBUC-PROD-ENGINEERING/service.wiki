@@ -157,3 +157,5 @@ Useful Resources:
 * https://spring.io/guides/gs/testing-web/
 * https://cucumber.io/docs/guides/10-minute-tutorial/
 * https://medium.com/bb-tutorials-and-thoughts/how-to-do-performance-testing-for-the-java-api-with-jmeter-e72e163f4e7c
+* http://www.testingjournals.com/understand-summary-report-jmeter/
+* http://www.testingjournals.com/understand-aggregate-report-jmeter/
