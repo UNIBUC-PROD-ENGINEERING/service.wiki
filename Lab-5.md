@@ -132,7 +132,7 @@ If you have issues with JMeter GUI try to switch the look and feel to **System**
 
 **Test Plan** = root element of JMeter;
 
-**Thread Groups** = entry points for all of the tests;
+**Thread Groups** = entry points for all of the tests, eg: no of user requests we want to simulate;
 
  _A Test Plan can contain several Thread Groups and all these thread groups in the test plan can run concurrently by default._
 
