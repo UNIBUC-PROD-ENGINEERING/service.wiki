@@ -84,7 +84,7 @@ testImplementation 'io.cucumber:cucumber-spring:6.8.0'
 ```
 * Configuration
 
-Write a Scenario using Gherkin steps in file with .feature extension eg. helloWorld.feature:
+Write a Scenario using Gherkin steps in file with .feature extension located in src/test/resources (eg. helloWorld.feature):
 ```
 Feature: greeting is displayed on hello-world
   Scenario: client makes call to GET /hello-world
