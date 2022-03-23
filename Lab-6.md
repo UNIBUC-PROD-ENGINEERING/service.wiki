@@ -11,9 +11,10 @@ In this lab you will work on installing Jenkins on our local machines and runnin
 
 #### 1. Add a job that will build the image
 - In the new folder hit `New item` again and add a `Freestyle project`.
+- Go to Git -> Repositories -> Repository URL and add the git URL for your hello service.
 - Configure the new job to build git `main` branch.
-- Configure the new job to invoke gradle. Build -> Invoke Gradle script -> add `clean build` under Tasks
-- Run the job
+- Configure the new job to invoke gradle. Build -> Invoke Gradle script -> add `clean build` under Tasks.
+- Run the job.
 
 #### 2. Adding image build with a different version
 - Go to job and hit `Configure`
