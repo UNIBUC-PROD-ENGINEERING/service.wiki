@@ -6,12 +6,13 @@ In this lab you will work on installing Jenkins on our local machines and runnin
 ### Install Jenkins
 - [Install Jenkins](https://www.jenkins.io/doc/pipeline/tour/getting-started/) by following the steps from the link provided
 - Start Jenkins on port 8083
-- Login to Jenkins and go to `Dashboard` -> `Manage Jenkins` -> `Manage Plugins` and search for `Git integration`. Install it and restart Jenkins
+- Login to Jenkins and go to `Dashboard` -> `Manage Jenkins` -> `Manage Plugins` and search for `GitHub plugin`. Install it and restart Jenkins. (If it is already installed, skip this step).
 - Go to `Dashboard`. Select `New item` and add a new folder.
 
 #### 1. Add a job that will build the image
 - In the new folder hit `New item` again and add a `Freestyle project`.
 - Configure the new job to build git `main` branch.
+- Configure the new job to invoke gradle. Build -> Invoke Gradle script -> add `clean build` under Tasks
 - Run the job
 
 #### 2. Adding image build with a different version
@@ -46,9 +47,9 @@ docker login docker.io -u <username> -p <password>
 docker push <username>/hello-img:$IMAGE_VERSION
 ```
 
-#### 4. Change the Jenkinsfile to do the steps above
+#### 4. Use a Jenkinsfile to do the steps above
 - Add an [Organization Scan](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your github organization
-- Scan organization and check the new automated job created and its status
+- Scan organization and check the new automated job created and its status. If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`
 - Add a new stage in Jenkinsfile to publish the artifact to doker hub
 
 ### Helpful links
