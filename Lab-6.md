@@ -51,9 +51,26 @@ docker push <username>/hello-img:$IMAGE_VERSION
 ```
 
 #### 4. Use a Jenkinsfile to do the steps above
+- Fetch the upstream latest main. You will have a `Jenkinsfile` on the root code.
 - Add an [Organization Scan](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your github organization
+- Add the organization name under Projects -> Github Organization -> owner and save the config
 - Scan organization and check the new automated job created and its status. If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`
-- Add a new stage in Jenkinsfile to publish the artifact to doker hub
+- Similar, if you have multiple branches on your repository, you can use a regex on the `branches` field.
+- Add a new stage in Jenkinsfile to publish the artifact to doker hub. E.g. for tagging the image:
+```
+stage('Tag image') {
+      steps {
+        script {
+            GIT_TAG = sh([script: 'git fetch --tag && git tag', returnStdout: true]).trim()
+            MAJOR_VERSION = sh([script: 'git tag | cut -d . -f 1', returnStdout: true]).trim()
+            MINOR_VERSION = sh([script: 'git tag | cut -d . -f 2', returnStdout: true]).trim()
+            PATCH_VERSION = sh([script: 'git tag | cut -d . -f 3', returnStdout: true]).trim()
+        }
+        sh "docker build -t alinaeftn/hello-img:${MAJOR_VERSION}.\$((${MINOR_VERSION} + 1)).${PATCH_VERSION} ."
+      }
+}
+```
+- Check [Docker Hub](https://hub.docker.com/repositories) to see if the image was pushed.
 
 ### Helpful links
 - Add webhooks on github repo for triggering [automated builds](https://devopscube.com/jenkins-build-trigger-github-pull-request/) at PR time
