@@ -39,5 +39,68 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 ### 3. Run the integration tests
 
 
+### [BONUS] Use Kubernetes for deployment:
+
+Instead of using Docker Compose, deploy your application on Kubernetes. For this step, you can use minikube to create a local Kubernetes cluster
+
+#### Prerequisites:
+1. Install kubectl:
+[https://kubernetes.io/docs/tasks/tools/#kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl)
+2. Install minikube and start a cluster:
+[https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
+3. Add the kubernetes files from here(TBA) to your repository. Update the container config from hello.yaml if necessary.
+
+#### Steps:
+1. Manually deploy the database:  
+    ```bash
+    kubectl apply -f mongo.yaml
+    ```  
+- Check the deployment is up and running:  
+    ```bash
+    kubectl get deployment mongo
+    ```  
+    Note: We are not including this step in the Jenkins pipeline because it is not part of the actual application.
+
+2. Change the deployment stage in your Jenkinsfile to use the Kubernetes config file instead of Docker Compose.  
+    ```bash
+    TODO
+    ```
+
+3. Push changes to repository.
+
+4. Create a tunnel between the minikube cluster and localhost by running:  
+    ```bash
+    minikube tunnel
+    ```  
+    This is necessary in order to have access to your service from localhost.
+
+5. Run your Jenkins job and check that the application has been successfully deployed.
+
+6. Run `kubectl get services` and look at the differences between the two services you created (mongo and hello in our example).
+
+#### Helpful kubectl commands:
+- Check container logs:
+    1. Extract the application pod name:  
+        ```bash
+        kubectl get pods
+        ```  
+    2. Extract logs:  
+        ```bash
+        kubectl logs <POD_NAME>
+        ```
+
+- Check deployments:
+    ```bash
+    kubectl get deployments
+    ```
+- Delete existing objects:  
+    ```bash
+    kubectl delete deploy <DEPLOYMENT_NAME>
+    ```  
+    ```bash
+    kubectl delete service <SERVICE_NAME>
+    ```
+
+
 ### Helpful links
 - [Adding a secret](https://www.jenkins.io/doc/book/using/using-credentials/#adding-new-global-credentials) to Jenkins
