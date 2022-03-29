@@ -37,7 +37,8 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 
 
 ### 3. Run the integration tests
-
+- Add a new stage in Jenkinsfile that executes `./gradlew testE2E`.
+If you don't have this gradle task, try to do a pull from latest main.
 
 ### [BONUS] Use Kubernetes for deployment:
 
