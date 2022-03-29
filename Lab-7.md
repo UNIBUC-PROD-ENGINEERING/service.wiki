@@ -42,29 +42,31 @@ If you don't have this gradle task, try to do a pull from latest main.
 
 ### [BONUS] Use Kubernetes for deployment:
 
-Instead of using Docker Compose, deploy your application on Kubernetes. For this step, you can use minikube to create a local Kubernetes cluster
+In a real world, the deployment doesn't stay on the same machine with the CI Server. The deployments are done on clusters in cloud, on virtual machines in cloud or on physical servers maintained by the system administrators.   
+For this step, we will use minikube to create a local Kubernetes cluster since we do not have access to cloud infrastructure.
 
 #### Prerequisites:
 1. Install kubectl:
 [https://kubernetes.io/docs/tasks/tools/#kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl)
 2. Install minikube and start a cluster:
 [https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
-3. Add the kubernetes files from here(TBA) to your repository. Update the container config from hello.yaml if necessary.
+3. Add the kubernetes files from [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/tree/main/kubernetes) to your repository. Update the container config from hello.yaml as follows:
+- Change `image: robertpoziumschi/hello-img-pipeline:v1.2.0` with your repository and image name and version. The version needs to be updated every time a commit is pushed to main.
+Note: There are some templating scripts for this in order to avoid editing the manifests files each time, [Helm](https://helm.sh/) is one of them and the most popular in Kubernetes world.
 
 #### Steps:
-1. Manually deploy the database:  
+1. Deploy the database. The database is deployed once, when we start the project. It is a best practice to have scripts for deploying and initializing it, but those scripts will not stay in the CI/CD pipeline since we don't need to deploy it each time.
     ```bash
     kubectl apply -f mongo.yaml
     ```  
 - Check the deployment is up and running:  
     ```bash
     kubectl get deployment mongo
-    ```  
-    Note: We are not including this step in the Jenkins pipeline because it is not part of the actual application.
+    ```
 
 2. Change the deployment stage in your Jenkinsfile to use the Kubernetes config file instead of Docker Compose.  
     ```bash
-    TODO
+    sh 'kubectl apply -f kubernetes/hello.yaml'
     ```
 
 3. Push changes to repository.
@@ -105,3 +107,4 @@ Instead of using Docker Compose, deploy your application on Kubernetes. For this
 
 ### Helpful links
 - [Adding a secret](https://www.jenkins.io/doc/book/using/using-credentials/#adding-new-global-credentials) to Jenkins
+- [Kubernetes getting started](https://kubernetes.io/docs/setup/)
