@@ -92,5 +92,41 @@ Explore:
 
 #### B. Instrument your application with custom metrics
 
-#### C. [Bonus] Instrument your application with custom logs  
+1. Inspect the following [changes](https://github.com/UNIBUC-PROD-ENGINEERING/service/pull/16/files) applied to the original hello world Spring boot app:
+- expose metrics in the OpenMetrics format from within the application by setting in `application.properties`
+  ```
+  management.endpoint.prometheus.enabled=true
+  management.endpoints.web.exposure.include=info,health,prometheus
+  ```
 
+option A
+  - define the @EnableAspectJAutoProxy MetricsAOP.java class
+  - add annotations around controllers @Timed/@Counted
+
+option B (preferred)  
+  - define a metrics registry
+  - instrument your code with metrics: defining and invoking these in your codebase where you see fit **(at least 5)**.
+
+2. Apply the above changes to your project
+
+3. Rebuild and run your application with the above changes
+
+4. Inspect the following application endpoint [http://localhost:8080/actuator/prometheus](http://localhost:8080/actuator/prometheus). It should display metrics in the OpenMetrics exposition format, resembling
+   ```
+   tomcat_sessions_active_max_sessions 0.0
+   # HELP tomcat_sessions_expired_sessions_total  
+   # TYPE tomcat_sessions_expired_sessions_total counter
+   tomcat_sessions_expired_sessions_total 0.0
+   # HELP http_server_requests_seconds  
+   # TYPE http_server_requests_seconds summary
+   ```
+
+5. Open the [Prometheus Server > Graph](http://localhost:9090/graph) and write down a metric/your custom metric. It should be plotted and viewable in a time series fashion
+
+6. Open Grafana [http://localhost:3000](http://localhost:3000) and follow [this tutorial](https://grafana.com/go/webinar/getting-started-with-grafana/?pg=docs-grafana&plcmt=footer-resources-1) for setting up your first dashboard
+
+#### C. Instrument your application with custom logs [Bonus]
+
+This is a bonus section for gathering extra points and it is not required to obtain a maximum score for this lab.
+
+Follow [this tutorial](https://www.baeldung.com/spring-boot-logging) for setting up custom logging in Spring Boot
