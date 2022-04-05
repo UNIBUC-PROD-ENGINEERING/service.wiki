@@ -10,7 +10,32 @@ The purpose of this lab is to:
 - become familiar with several popular monitoring systems
 - instrument your applications with metrics that will be later on collected by a monitoring system.
 
+### Prerequisites
 
+- Install the Loki logging driver docker plugin
+  ```
+  docker plugin install grafana/loki-docker-driver:2.4.1 --alias loki --grant-all-permissions
+  ```
+- Clone the monitoring repo next to your service, by running in your workspace folder:
+  ```
+  git clone https://github.com/UNIBUC-PROD-ENGINEERING/monitoring.git
+  # or if you use SSH keys
+  # git clone git@github.com:UNIBUC-PROD-ENGINEERING/monitoring.git
+  ```
 
+### Monitoring stack
 
+#### Overview
+
+![high-level-monitoring-diagram](https://user-images.githubusercontent.com/4939140/161748536-aed7ec67-e8dc-4644-bd21-cb9d8a7373b6.png)
+
+#### Start monitoring stack
+```
+./start.sh
+```
+
+#### Stop monitoring stack
+```
+./stop.sh
+```
 
