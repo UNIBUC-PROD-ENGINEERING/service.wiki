@@ -39,13 +39,24 @@ The purpose of this lab is to:
   ./stop.sh
   ```
 
-#### Prometheus
+#### Breakdown
 
-[OpenMetrics format](https://github.com/OpenObservability/OpenMetrics/blob/main/specification/OpenMetrics.md#overall-structure)
+##### Prometheus
+Is an open-source systems monitoring and alerting toolkit. In short, it provides:
+- a time series data model for metrics and key/value labels
+- PromQL, a specialised query language for leveraging the above model
+- metrics collection rendered in the [OpenMetrics format](https://github.com/OpenObservability/OpenMetrics/blob/main/specification/OpenMetrics.md#overall-structure), metrics processing and alert definition capabilities
 
-#### Alert Manager
+##### Alert Manager
+Part of the Prometheus toolkit, the Alert Manager is a centralised gateway for firing alerts, providing alert triage and channel forwarding capabilities.
 
-#### Grafana
+##### Grafana
+In short/at its core, Grafana allows you to query, visualize and understand your metrics stored in a large palette of specialised stores, allowing you to create, explore and share beautiful dashboards with your team, fostering a data-driven culture.
+
+##### Loki
+Is a log aggregation system which indexes log labels, rather than the entire log content. 
+
+
 
 ### Assignment
 
