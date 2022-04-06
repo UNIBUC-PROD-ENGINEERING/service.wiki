@@ -133,4 +133,4 @@ option B (preferred)
 
 This is a bonus section for gathering extra points and it is not required to obtain a maximum score for this lab.
 
-Follow [this tutorial](https://www.baeldung.com/spring-boot-logging) for setting up custom logging in Spring Boot
+Follow [this tutorial](https://www.baeldung.com/spring-boot-logging) for setting up custom logging in Spring Boot. Instrument your code with various custom logs and make use of logging levels.
