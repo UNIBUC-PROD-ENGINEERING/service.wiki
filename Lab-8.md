@@ -23,6 +23,10 @@ The purpose of this lab is to:
   # git clone git@github.com:UNIBUC-PROD-ENGINEERING/monitoring.git
   ```
 
+- Important note for Ubuntu users:
+
+   > Make sure to apply [these changes](https://github.com/UNIBUC-PROD-ENGINEERING/monitoring/commit/b094728f7d05a55d08c0a48fd0c838b3e202f2ab) to your monitoring and service docker-compose files.
+
 ### Monitoring stack
 
 #### Overview
