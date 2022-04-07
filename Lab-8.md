@@ -48,6 +48,15 @@ The purpose of this lab is to:
   ./stop.sh
   ```
 
+#### FAQ
+
+The monitoring stack is a distributed system which requires several containers to spin up.
+If you encounter general slowness in your work environment, here are a few tips:
+- add additional resources to you VM (if possible)
+- comment out in the monitoring/docker-compose.yml all components except: prometheus, grafana and alertmanager
+
+An alternative to Ubuntu in VM for Windows users is to use the Ubuntu on WSL (Windows Subsystem for Linux)[https://ubuntu.com/wsl]  
+
 #### Breakdown
 
 - Prometheus - Is an open-source systems monitoring and alerting toolkit. In short, it provides:
