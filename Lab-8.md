@@ -27,6 +27,11 @@ The purpose of this lab is to:
 
    > Make sure to apply [these changes](https://github.com/UNIBUC-PROD-ENGINEERING/monitoring/commit/b094728f7d05a55d08c0a48fd0c838b3e202f2ab) to your monitoring and service docker-compose files.
 
+- Important note for Windows users:
+
+  > We recommend using [Ubuntu on WSL (Windows Subsystem for Linux)](https://ubuntu.com/wsl) 
+
+
 ### Monitoring stack
 
 #### Overview
