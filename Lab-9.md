@@ -1,6 +1,9 @@
 # Prerequisites
-The monitoring and alerting layer are defined at: [https://github.com/UNIBUC-PROD-ENGINEERING/monitoring}(https://github.com/UNIBUC-PROD-ENGINEERING/monitoring) 
-We need to run through the same prerequisites as for the Monitoring Lab 8: [https://github.com/UNIBUC-PROD-ENGINEERING/service/wiki/Lab-8#prerequisites](https://github.com/UNIBUC-PROD-ENGINEERING/service/wiki/Lab-8#prerequisites)
+1. The monitoring and alerting layer are defined at: [https://github.com/UNIBUC-PROD-ENGINEERING/monitoring}(https://github.com/UNIBUC-PROD-ENGINEERING/monitoring) 
+* We need to run through the same prerequisites as for the Monitoring Lab 8: [https://github.com/UNIBUC-PROD-ENGINEERING/service/wiki/Lab-8#prerequisites](https://github.com/UNIBUC-PROD-ENGINEERING/service/wiki/Lab-8#prerequisites)
+1. You need to chose one method of exposing metrics to Prometheus, as indicated in [https://github.com/UNIBUC-PROD-ENGINEERING/service/commit/377d2435b9c7dc62125d565807449c4178da2024](https://github.com/UNIBUC-PROD-ENGINEERING/service/commit/377d2435b9c7dc62125d565807449c4178da2024)
+* A MeterRegistry approach provides you with the most control especially for custom quality metrics.
+
 
 # Assignment
 Pick and define one metric from the following categories:
