@@ -11,7 +11,7 @@ Pick and define one metric for each of the following categories:
 * performance - indicating that your application (or a component) is slow
 * quality - indicating that your application (or a component) is not providing the expected quality (e.g. elevated error rate, data corruption)
 
-Define alerting thresholds for the metrics so alerts fire when the metrics are outside of expected values.
+Define alerting thresholds for the metrics so alerts fire when the metrics are outside the range of the expected values.
 
 You will:
 - Create a Grafana monitoring dashboard plotting the metrics
