@@ -34,4 +34,4 @@ Alerts are defined in Prometheus using "yaml" files.
 4. Configure the Alert Manager yaml file so you get emails for when alerts are triggered: [monitoring/alertmanager/alertmanager.yml](https://github.com/UNIBUC-PROD-ENGINEERING/monitoring/blob/main/alertmanager/alertmanager.yml)
 
 
-## Step 3: Create situations so the alerts fire
+## Step 3: Create scenarios where the alerts fire
