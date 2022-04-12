@@ -1,5 +1,5 @@
-A complete demo of the lab project presented by each team
-- What does the project do, how it is used
+A complete demo of the lab project presented by each team, including:
+- What does the project do, how is it used
 - Technology stack (code and infrastructure)
 - Deployment, Monitoring, Alerting, Logging
 
