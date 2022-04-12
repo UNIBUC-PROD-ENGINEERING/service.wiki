@@ -1,1 +1,9 @@
---
+A complete demo of the lab project presented by each team
+- What does the project do, how it is used
+- Technology stack (code and infrastructure)
+- Deployment, Monitoring, Alerting, Logging
+
+Evaluation:
+- End-2-end project demo and functionality (according to initial requirements [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/wiki/Lab-2#assignment-requirements)): project starts, functions as expected.
+- Adherence to code contribution guidelines(according to initial requirements [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/wiki/Lab-1#contribution-model-to-git---a-few-guidelines)): usage of git flow, git pull requests, etc.
+- Understanding of each lab assignment: how it was implemented, integrated in the project, and why.
