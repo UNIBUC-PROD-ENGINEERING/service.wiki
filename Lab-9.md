@@ -6,7 +6,7 @@
 
 
 # Assignment
-Pick and define one metric from the following categories:
+Pick and define one metric for each of the following categories:
 * availability - indicating that your application (or a component) is down or not responding
 * performance - indicating that your application (or a component) is slow
 * quality - indicating that your application (or a component) is not providing the expected quality (e.g. elevated error rate, data corruption)
