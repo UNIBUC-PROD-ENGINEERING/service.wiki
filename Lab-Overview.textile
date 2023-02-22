@@ -5,28 +5,24 @@ Team
 Course
 
 * "Alina Eftenoiu":eftenoiu@adobe.com
-* "Catalina Focsa":focsa@adobe.com
-* "Daniel Moldovan":dmoldova@adobe.com
-* "Ionut Margelatu":imargela@adobe.com
+* "Cosmin Ionita":ioni@adobe.com
+* "Alex Ghergut":ghergut@adobe.com
 * "Razvan Burlacioiu":burlacio@adobe.com
-* "Robert Poziumschi":poziumsc@adobe.com
-* "Silvia Butan":butan@adobe.com
+* "Stefan Bucur":stbucur@adobe.com
 
 Lab
 
 * "Alina Eftenoiu":eftenoiu@adobe.com
-* "Catalina Focsa":focsa@adobe.com
-* "Daniel Moldovan":dmoldova@adobe.com
-* "Ionut Margelatu":imargela@adobe.com
+* "Cosmin Ionita":ioni@adobe.com
+* "Alex Ghergut":ghergut@adobe.com
 * "Razvan Burlacioiu":burlacio@adobe.com
-* "Robert Poziumschi":poziumsc@adobe.com
-* "Silvia Butan":butan@adobe.com
+* "Stefan Bucur":stbucur@adobe.com
 
 Schedule
 
 ***
 * Course - Thursdays 10-12 Online
-* Lab - Group I - Wednesdays 10-12 Online
+* Lab - Group I - Fridays 8-10 Online
 * Lab - Group II - Fridays 10-12 Online
 
 Overall laboratory objectives
