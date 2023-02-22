@@ -1,7 +1,7 @@
 # Lab 1 Tasks
 
 
-* Go to page "Prod-Eng-Teams":https://adobe.sharepoint.com/:x:/r/sites/Unibuc-Team/_layouts/15/Doc.aspx?sourcedoc=%7B6F728597-9DCB-402F-A5D5-6E0B9A4D517B%7D&file=Prod-Eng-Teams.xlsx&action=default&mobileredirect=true. 
+* Go to page "Prod-Eng-Teams": https://adobe.sharepoint.com/:x:/s/Unibuc-Team/Ec3wIApUuV5LvyBm5AOrATEBM7JdiXHGNGwfJUdPCLCo8g?e=7BpclK
 
 * Double-check if your personal information is correct and modify where necessary. If you're not on the list, please add yourself at the end of the list. We'll rearrange it later 😊.
 
@@ -13,7 +13,7 @@ Specify the project in column *Project*.
  
 * Throughout the semester, each team member will own and contribute to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed in in column *Contributions*.
 
-* Choose one of the two lab slots (same slot for the whole team) and specify it in column *Lab Group(1 or 2)* as *1* or *2*, where 1 is for Wednesdays 10-12, 2 for Fridays 10-12.
+* Choose one of the two lab slots (same slot for the whole team) and specify it in column *Lab Group(1 or 2)* as *1* or *2*, where 1 is for Fridays 8-10, 2 for Fridays 10-12.
 
 * Setup your local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md .
 
