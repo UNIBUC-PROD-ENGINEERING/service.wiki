@@ -5,7 +5,7 @@
 
 * Double-check if your personal information is correct and modify where necessary. If you're not on the list, please add yourself at the end of the list. We'll rearrange it later 😊.
 
-* Organise in teams of 2-3 people and name your team. Specify the team you're in in column *Team*
+* Organise in teams of 4 people and name your team. Specify the team you're in in column *Team*
 If you don't choose a team, you will be randomly assigned to one by next week.
 
 * Choose your team project. You will be working on this project for the whole semester, so choose wisely.
