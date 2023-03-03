@@ -1,3 +1,14 @@
+# Prereqs
+
+In oder to complete this lab, you need to have the following installed:
+- [git](https://git-scm.com/downloads)
+- java 11
+- [docker](https://www.docker.com/products/docker-desktop/)
+- make
+- [IntelliJ](https://www.jetbrains.com/idea/download/#section=mac)
+- [Postman](https://www.postman.com/downloads/)
+
+
 # Detailed introduction in the code example
 
 * We will go in detail over each piece in the code example
@@ -23,3 +34,6 @@
 * Software as a service application will expose all functionality through APIs
 * Data will be stored and retrieved from a Production-ready persistent database engine (NoSQL/SQL) deployed separately from the API 
 * **The application should NOT be very complex in terms of functionality.** Focus will be on the things build around it: testing, monitoring, alerting, CI/CD.
+
+## Useful docs
+* https://www.baeldung.com/rest-with-spring-series
