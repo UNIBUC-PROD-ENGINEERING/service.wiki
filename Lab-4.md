@@ -98,7 +98,7 @@ Run tests with coverage from Run -> Run 'Tests in ... with Coverage'
 
 To run tests with coverage in the terminal, we can use the [jacoco gradle plugin](https://docs.gradle.org/current/userguide/jacoco_plugin.html):
 ```shell
-./gradlew jacocoTestRepor
+./gradlew jacocoTestReport
 ```
 
 A HTML coverage report will be generated in `./build/reports/jacoco/test/html/index.html`
