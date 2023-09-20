@@ -37,8 +37,8 @@ Specify the project in column *Project*.
 * Commit all changes in your branch and create a pull request from it against the “main” branch 
 
 * Use clear commit messages:  
-** e.g. [DOC] Add details to Readme.md 
-** e.g. [API] Add login feature 
+  * e.g. `[DOC] Add details to Readme.md`
+  * e.g. `[API] Add login feature`
 
 * Keep as few commits as possible per PR  
 
