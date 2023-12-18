@@ -28,13 +28,35 @@ Specify the project in column *Project*.
 
 # Contribution model to git - a few guidelines
 
-* Use trunk-based development (i.e. small feature branches and frequent PRs): "introduction-to-trunk-based-development":https://launchdarkly.com/blog/introduction-to-trunk-based-development/   
+* Create a Fork in your organization of the following repository "UNIBUC-PROD-ENGINEERING/service":https://github.com/UNIBUC-PROD-ENGINEERING/service
+  * Use only ONE fork per team
+  * inside the team use trunk-based development (i.e. small feature branches and frequent PRs): "introduction-to-trunk-based-development":https://launchdarkly.com/blog/introduction-to-trunk-based-development/   
 
 * Use Git Pull Requests (PR) for ANY change to your application 
 
 * For any change create a new (feature) branch 
+```bash
+ git checkout -b <branch_name> # create a new branch having the current branch state as starting point
+ git checkout <branch_name>    # change current working branch to <branch_name>
+```
 
 * Commit all changes in your branch and create a pull request from it against the “main” branch 
+
+```bash 
+ git status                                # check all the changes in the current branch
+ git add .                                 # add all the current changes in the next commit
+ git add file1 file2                       # all only chnages from file1 and file2 in the next commit
+ git commit -m "<relevant commit message>" # make the commit
+ 
+ #make sure you have the latest chnages on the main branch (or the branch against which you want to open the PR)
+ git fetch
+ git pull origin main:main
+ 
+ git rebase master # make sure the current working branch is up to date with the main branch (or the branch against which you want to open the PR)
+ 
+ git push origin <branch_name>:<branch_name> 
+ 
+```
 
 * Use clear commit messages:  
   * e.g. `[DOC] Add details to Readme.md`
