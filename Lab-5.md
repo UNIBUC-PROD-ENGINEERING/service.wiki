@@ -123,32 +123,34 @@ Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
 # Performance tests - Testing the Java API with JMeter
 
-1. Set-up JMeter
-https://dev.to/hitjethva/how-to-install-apache-jmeter-on-ubuntu-20-04-2di9
+1. Set-up JMeter: https://jmeter.apache.org/usermanual/get-started.html#install
 
-If you have issues with JMeter GUI try to switch the look and feel to **System** from _Options -> Look and feel -> System_;
+   If you have issues with JMeter GUI try to switch the look and feel to **System** from _Options -> Look and feel -> System_;
 
-* JMeter terminology:
+   * JMeter terminology:
 
-**Test Plan** = root element of JMeter;
+     **Test Plan** = root element of JMeter;
 
-**Thread Groups** = entry points for all of the tests, eg: no of user requests we want to simulate;
+     **Thread Groups** = entry points for all of the tests, eg: no of user requests we want to simulate; _A Test Plan can contain
+     several Thread Groups and all these thread groups in the test plan can run concurrently by default._
 
- _A Test Plan can contain several Thread Groups and all these thread groups in the test plan can run concurrently by default._
+     **Sampler controllers** = components that can be used to send the request to the server and wait for the response.
+     These include HTTP, FTP, JDBC, LDAP, and so on; 
 
-**Sampler controllers** = components that can be used to send the request to the server and wait for the response. These include HTTP, FTP, JDBC, LDAP, and so on; 
-
-**Listeners** = components that can gather results and show the summary reports. They allow you to save the data either in XML or CSV format;
+     **Listeners** = components that can gather results and show the summary reports. They allow you to save the data either
+     in XML or CSV format.
 
 2. Define performance tests: 
 
-Use the JMeter terminology and find more information in the documentation: https://jmeter.apache.org/usermanual/get-started.html   
+   Use the JMeter terminology and find more information in the [documentation](https://jmeter.apache.org/usermanual/get-started.html).
+   An example on how to create a performance test for a web app can be found [here](https://jmeter.apache.org/usermanual/build-web-test-plan.html).
 
-![Screen Shot 2022-03-15 at 18 16 40](https://user-images.githubusercontent.com/61543799/158423444-4153d0f1-a6fa-4749-962a-4f8e35cbe72d.png)
+   ![Screen Shot 2022-03-15 at 18 16 40](https://user-images.githubusercontent.com/61543799/158423444-4153d0f1-a6fa-4749-962a-4f8e35cbe72d.png)
 
-* There are other tools that can be used for performance testing (such as **Gatling**: https://github.com/gatling/gatling). You can use any tool you are familiar with or you find more intuitive.
+There are other tools that can be used for performance testing (such as **Gatling**: https://github.com/gatling/gatling). You can use any tool you are familiar with or you find more intuitive.
 
 # Assignment requirements:
+
 * Each member of the team should implement at least 1 integration test and 1 performance test for the application. Explore test results and fix any failed test cases.
 
 ***
