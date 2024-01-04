@@ -147,6 +147,10 @@ Run the test `HelloWorldE2E` and check if scenario was reported as passing.
 
    ![Screen Shot 2022-03-15 at 18 16 40](https://user-images.githubusercontent.com/61543799/158423444-4153d0f1-a6fa-4749-962a-4f8e35cbe72d.png)
 
+   ⚠️ If you run your service in a Github codespace, you need to authenticate your request as described [here](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace#using-command-line-tools-and-rest-clients-to-access-ports):
+   - get the Github token from the codespace: `echo $GITHUB_TOKEN`
+   - add it to the HTTP request in the `X-Github-Token` header
+
 There are other tools that can be used for performance testing (such as **Gatling**: https://github.com/gatling/gatling). You can use any tool you are familiar with or you find more intuitive.
 
 # Assignment requirements:
