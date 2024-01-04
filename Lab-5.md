@@ -162,6 +162,7 @@ There are other tools that can be used for performance testing (such as **Gatlin
 Useful Resources: 
 * https://spring.io/guides/gs/testing-web/
 * https://cucumber.io/docs/guides/10-minute-tutorial/
-* https://medium.com/bb-tutorials-and-thoughts/how-to-do-performance-testing-for-the-java-api-with-jmeter-e72e163f4e7c
+* https://jmeter.apache.org/usermanual/build-web-test-plan.html
+* https://medium.com/javarevisited/rest-api-load-performance-testing-using-apache-jmeter-63605572e862
 * http://www.testingjournals.com/understand-summary-report-jmeter/
 * http://www.testingjournals.com/understand-aggregate-report-jmeter/
