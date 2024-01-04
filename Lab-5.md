@@ -164,5 +164,5 @@ Useful Resources:
 * https://cucumber.io/docs/guides/10-minute-tutorial/
 * https://jmeter.apache.org/usermanual/build-web-test-plan.html
 * https://medium.com/javarevisited/rest-api-load-performance-testing-using-apache-jmeter-63605572e862
-* http://www.testingjournals.com/understand-summary-report-jmeter/
-* http://www.testingjournals.com/understand-aggregate-report-jmeter/
+* [Apache JMeter Listener Tutorial](https://www.youtube.com/playlist?list=PLMPJ2amkI7xP7epGnibfWrsBtXUTWmDcB)
+* [JMeter listeners reference](https://jmeter.apache.org/usermanual/component_reference.html#listeners)
