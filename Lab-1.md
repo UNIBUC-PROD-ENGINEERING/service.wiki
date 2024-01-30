@@ -1,47 +1,52 @@
 # Lab 1 Tasks
 
 
-* Go to page "Prod-Eng-Teams": https://adobe.sharepoint.com/:x:/s/Unibuc-Team/Ec3wIApUuV5LvyBm5AOrATEBM7JdiXHGNGwfJUdPCLCo8g?e=7BpclK
+* Go to ["Prod-Eng-Teams" page ](https://adobe.sharepoint.com/:x:/r/sites/Unibuc-Team/_layouts/15/Doc.aspx?sourcedoc=%7BA79C92BD-8398-43B8-9AEE-DA66685693F0%7D&file=Prod-Eng-Teams.xlsx&action=default&mobileredirect=true).
+  - If you're already on the list, please make sure all the data is accurate.
+  - If you're not on the list, add yourself at the end of it by following the steps below.
 
-* Double-check if your personal information is correct and modify where necessary. If you're not on the list, please add yourself at the end of the list. We'll rearrange it later 😊.
-
-* Organise in teams of 4 people and name your team. Specify the team you're in in column *Team*
+* Organise in teams of 4 people. Choose a name for your team. Register it under column *Team*.
 If you don't choose a team, you will be randomly assigned to one by next week.
 
-* Choose your team project. You will be working on this project for the whole semester, so choose wisely.
-Specify the project in column *Project*.
+* Choose together with the rest of your team a project. You will be working on it for the whole semester, so choose wisely.
+The project name should be specified under *Project* column.
  
-* Throughout the semester, each team member will own and contribute to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed in in column *Contributions*.
+* Throughout the semester, each team member owns and contributes to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed on under column *Contributions*.
 
-* Choose one of the two lab slots (same slot for the whole team) and specify it in column *Lab Group(1 or 2)* as *1* or *2*, where 1 is for Thursdays 8-10, 2 for Fridays 10-12.
-
-* Setup your local environment using the instructions in: "PREREQUISITES":https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md .
-
-* Create a GitHub organization for your team in "GitHub":https://github.com/settings/organizations. Create a team, add your team members in it, then add that team with Admin access to each repository you will add/fork under this organization.
-
-* Create a Fork in your organization of the following repository "UNIBUC-PROD-ENGINEERING/service":https://github.com/UNIBUC-PROD-ENGINEERING/service
-
-* Learn "git":https://www.atlassian.com/git/tutorials if you're not already familiar with it. If you are, please make sure you follow our guidelines.
+* Choose one of the available time slots for the labs (same slot for the entire team). Specify it under the *Lab Group (1/2/3/4)* column.
+  - 1 is for TBD
+  - 2 is for TBD
+  - 3 is for TBD
+  - 4 is for TBD
 
 
 
 
-# Contribution model to git - a few guidelines
+* Set up your local environment using ["PREREQUISITES"](https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/PREREQUISITES.md).
 
-* Use trunk-based development (i.e. small feature branches and frequent PRs): "introduction-to-trunk-based-development":https://launchdarkly.com/blog/introduction-to-trunk-based-development/   
+* Create a GitHub organization for your team in ["GitHub"](https://github.com/settings/organizations). Create a team, add your team members in it. You should then add the team to each repository you create/fork under this organization. Please provide Admin access for the team.
 
-* Use Git Pull Requests (PR) for ANY change to your application 
+* Create a Fork for this repository ["UNIBUC-PROD-ENGINEERING/service"](https://github.com/UNIBUC-PROD-ENGINEERING/service). Make sure you create it in your organization.
 
-* For any change create a new (feature) branch 
+* Get familiar with ["Git"](https://www.atlassian.com/git/tutorials). If you are already, please make sure you follow the guidelines below.
 
-* Commit all changes in your branch and create a pull request from it against the “main” branch 
+
+# Contribution guide for Git
+
+* Use [trunk-based development](https://launchdarkly.com/blog/introduction-to-trunk-based-development/) as branching model. The end goal is to have small feature branches and frequent PRs merged directly to the main trunk.
+
+* For any change create a new (feature) branch. Commit all changes in your branch using as few commits as possible.
+
+* Create a pull request from it against the “main” branch. Always use PRs to merge your work into the "main" branch.
+
+* Use the following naming convention for your branches:  
+  * e.g. `feature/add-login`
+  * e.g. `bugfix/fix-login`
 
 * Use clear commit messages:  
   * e.g. `[DOC] Add details to Readme.md`
   * e.g. `[API] Add login feature`
 
-* Keep as few commits as possible per PR  
+* Reduce all commits to 1 on your feature branch before merging the PR (using rebase and squash).
 
-* Reduce all commits to 1 on your feature branch before merging the PR 
-
-* Each PR must be reviewed and approved by at least one team member before merging 
+* Each PR must be reviewed and approved by at least one team member before being merged into the main branch. 
