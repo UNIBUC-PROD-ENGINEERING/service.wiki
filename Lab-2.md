@@ -7,6 +7,7 @@ In oder to complete this lab, you need to have the following installed:
 - make
 - [IntelliJ](https://www.jetbrains.com/idea/download/#section=mac)
 - [Postman](https://www.postman.com/downloads/)
+- [Gradle](https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/documentation/GRADLE.md)
 
 
 # Detailed introduction in the code example
