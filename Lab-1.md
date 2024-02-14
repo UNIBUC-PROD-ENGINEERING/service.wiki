@@ -33,11 +33,32 @@ The project name should be specified under *Project* column.
 
 # Contribution guide for Git
 
+* To understand how git works: https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+
 * Use [trunk-based development](https://launchdarkly.com/blog/introduction-to-trunk-based-development/) as branching model. The end goal is to have small feature branches and frequent PRs merged directly to the main trunk.
 
 * For any change create a new (feature) branch. Commit all changes in your branch using as few commits as possible.
+```bash
+ git checkout -b <branch_name> # create a new branch having the current branch state as starting point
+ git checkout <branch_name>    # change current working branch to <branch_name>
+```
 
 * Create a pull request from it against the “main” branch. Always use PRs to merge your work into the "main" branch.
+```bash 
+ git status                                # check all the changes in the current branch
+ git add .                                 # add all the current changes in the next commit
+ git add file1 file2                       # all only changes from file1 and file2 in the next commit
+ git commit -m "<relevant commit message>" # make the commit
+ 
+ #make sure you have the latest changes on the main branch (or the branch against which you want to open the PR)
+ git fetch
+ git pull origin main:main
+ 
+ git rebase master # make sure the current working branch is up to date with the main branch (or the branch against which you want to open the PR)
+ 
+ git push origin <branch_name>:<branch_name> 
+ 
+```
 
 * Use the following naming convention for your branches:  
   * e.g. `feature/add-login`
