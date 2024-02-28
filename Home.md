@@ -13,9 +13,9 @@ Welcome to the Production Engineering wiki!
 
 ## Schedule
 
-* Course - Thursday, 8-10 AM
-* Lab - Group I - Thursday, 10-12 AM
-* Lab - Group II - Friday, 10-12 AM
+* Course - Thursday, 08:00-10:00, Room 1
+* Lab - Gr_1, Thursday, 10:00-12:00, L-309
+* Lab - Gr_2, Friday, 10:00-12:00, L-308
 
 ## Overall laboratory objectives
 
