@@ -13,6 +13,11 @@
   - Gr_1, Thursday, 10:00-12:00, L-309
   - Gr_2, Friday, 10:00-12:00, L-308
 
+## Project description
+
+Once you forked the repo and decided on your project, update your service's `README.md` to include a detailed description of your service. This should be 1-2 paragraphs outlining the MVP you aim to deliver, both in terms of features and architecture, integration, etc.
+
+
 ## Project setup
 
 The starter project is a Spring-based Java project. For this course we will be using [GitHub Codespaces](https://github.com/features/codespaces) for deploying the service to a development environment. The project setup is Docker-based, so local development should be straight-forward. However, please note that lab support for local environments will be offered on a best-effort basis, due to the many moving pieces involved in each students' own setup.
