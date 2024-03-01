@@ -1,7 +1,7 @@
 ## Prerequisites
 
 In oder to complete this lab, you need to have the following installed:
-- a browser, to access GitHub CodeSpaces
+- a browser, to access GitHub Codespaces
 
 <details><summary>If you want to run everything locally</summary>
 
@@ -18,15 +18,15 @@ In oder to complete this lab, you need to have the following installed:
 ## Detailed introduction in the code example
 
 * We will go in detail over each piece in the code example
-    * How the build.gradle file is structured and what does it contain
+    * How the `build.gradle` file is structured and what does it contain
     * How are API endpoints managed using Spring Boot
-    * How is the interaction with MongoDB happening, i.e. how do you insert and extract data
+    * How is the interaction with MongoDB happening, _i.e._ how do you insert and extract data
     * How we configure application properties like MongoDB endpoint
 
-* Build the code from IntelliJ and run it in debug mode
+* Build the code and run it in debug mode
     * Start MongoDB ADMIN, add data to MongoDB and query it from the application API
-* Discuss where and how you can extend it
-* Introduce [Postman](https://www.postman.com) as API testing tool
+* Discuss where and how you can extend the application
+* Introduce [Thunder Client](https://www.thunderclient.com/) as API testing tool
 
 ## Discussions with each team
 
@@ -41,7 +41,8 @@ In oder to complete this lab, you need to have the following installed:
 ### Assignment requirements
 
 * Software as a service application will expose all functionality through APIs
-* Data will be stored and retrieved from a Production-ready persistent database engine (NoSQL/SQL) deployed separately from the API 
+* Data will be stored and retrieved from a persistent database engine (MongoDB is the default, but you can use a relational
+  database such as MySQL or PostgreSQL if you want) deployed separately from the API 
 * **The application should NOT be very complex in terms of functionality.** Focus will be on the things build around it: testing, monitoring, alerting, CI/CD.
 
 ## Useful docs
