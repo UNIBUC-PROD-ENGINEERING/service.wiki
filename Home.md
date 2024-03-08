@@ -29,5 +29,5 @@ Welcome to the Production Engineering wiki!
 
 * Implemented in Java + Spring Boot
 * Packaged as a Docker image
-* Tested in a dev environment using [GitHub Codespaces](https://github.com/features/codespaces) (more details in [Lab1](Lab1))
+* Tested in a dev environment using [GitHub Codespaces](https://github.com/features/codespaces) (more details in [Lab-1](Lab-1))
 * \[Optional\] Tested in a local environment using docker compose
