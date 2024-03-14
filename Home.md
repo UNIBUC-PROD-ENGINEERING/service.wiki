@@ -9,7 +9,7 @@ Welcome to the Production Engineering wiki!
 * [Alin Grigorescu](mailto:agrigorescu@adobe.com)
 * [Alexandru Oporanu](mailto:aoporanu@adobe.com)
 * [Andrei Moiceanu](mailto:amoiceanu@adobe.com)
-* [Cristian Mărgingeanu](mailto:marginea@adobe.com)
+* [Cristian Mărgineanu](mailto:marginea@adobe.com)
 
 ## Schedule
 
