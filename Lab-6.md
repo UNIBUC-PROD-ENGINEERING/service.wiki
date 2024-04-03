@@ -4,33 +4,75 @@ In this lab you will work on installing Jenkins on our local machines and runnin
 ## CI with Jenkins
 
 ### Install Jenkins
-- [Install Jenkins](https://www.jenkins.io/doc/pipeline/tour/getting-started/) by following the steps from the link provided
+A brand new Jenkins install has already been provided for you in the `docker-compose.yml` file. It is present in the main branch of the service repository as of commit `06c56b4`. Please sync your git fork if you do not have the related changes present in your repository.
+
+The Jenkins container can be started using `start.sh`.
+>IMPORTANT: Keep in mind that in order to run the `start.sh`, you need to have a local Docker image for `hello` service, which can be done by running `make build`.
+
+<!-- - [Install Jenkins](https://www.jenkins.io/doc/pipeline/tour/getting-started/) by following the steps from the link provided
 - Start Jenkins on port 8083
 - Login to Jenkins and go to `Dashboard` -> `Manage Jenkins` -> `Manage Plugins` and search for `GitHub plugin`. Install it and restart Jenkins. (If it is already installed, skip this step).
-- Go to `Dashboard`. Select `New item` and add a new folder.
+- Go to `Dashboard`. Select `New item` and add a new folder. -->
+
+#### First time setup of Jenkins
+After starting the Jenkins container, there is a first time setup required in order to activate the Jenkins server.
+- Under the `PORTS` tab, access the Jenkins UI page mapped to port `8082`
+- Wait for an admin password prompt to show up on the web page
+- Copy the Jenkins admin password by running in the Codespace terminal:
+```
+docker exec service-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
+```
+- Select `Install suggested plugins`. This list of suggested plugins includes all necessary plugins for further advancing in this lab
+- Wait for all the plugins to finish installing on the Jenkins container
+- Skip the `Create First Admin User` prompt OR create a new Admin user with a new password. If `SKIP` option is selected, you can reuse the admin password provided in the `/var/jenkins_home/secrets/initialAdminPassword` file.
+- Select `Save and Finish`
+
+Congratulations! Now you have your own Jenkins server.
+
+#### 0. Gradle setup
+There is one more step required in order to advance this lab: install Gradle on the Jenkins container.
+- Go to `Manage Jenkins` -> `Tools` -> `Add Gradle`
+- Select version `7.6.4`. Give a suggesting name for the install, such as `gradle-7`.
+> IMPORTANT: Gradle `8.x` is not compatible with the initial Spring Boot application. Choose alternative versions only if you are confident in your ability to utilize them effectively for your team's project.
+
+> IMPORTANT: Leave the `Install automatically` button checked. Jenkins will later install Gradle when you first run your Jenkins job.
+- Select `Save` at the button of the page
+
 
 #### 1. Add a job that will build the image
+- Go to `Dashboard`. Select `New item` and add a new folder.
 - In the new folder hit `New item` again and add a `Freestyle project`.
-- Go to Git -> Repositories -> Repository URL and add the git URL for your hello service.
+- Go to `Git` -> `Repositories` -> `Repository URL` and add the git URL for your `hello` service.
 - Configure the new job to build git `main` branch.
-- Configure the new job to invoke gradle. Build -> Invoke Gradle script -> add `clean build` under Tasks.
-- Run the job.   
-    *  If the job fails with gradle error `error=2 No such file or directory`, it means the VM doesn't have gradle installed. Run `sudo snap install gradle` and make sure gradle version is >= 7.2 - `gradle -version`.   
-    *  If the job fails with docker cannot being accessed from Jenkins, the docker socket permissions need to be changed on the VM. Run `chmod 666 /var/run/docker.sock`.
+- Configure the new job to invoke gradle. `Add build step` -> `Invoke Gradle` script -> add `clean build` under `Tasks`. Don't forget to choose the Gradle version you've setup in the previous step.
+- Save the configuration
+- Run the job by pressing `Build Now`
+- The build should run for a few minutes (it was also installing Gradle in the background) and finish with `Success`.
 
 #### 2. Adding image build with a different version
-- Go to job and hit `Configure`
-- Add the section below under `Build -> Execute Shell`
+In order to create a new image with updated code, we will be using `git tag` to mark which version corresponds to which state of the code.
+First, let's create a new tag with the current code.
+- Open a new Codespaces terminal
+- Create a new git tag: `git tag 1.0.0`
+- Push this newly created tag to upstream: `git push --tags`
+
+Now, you should see the `1.0.0` under the `main` branch button -> `Tags` in your main repository.
+
+Now, let's configure Jenkins to tag the `hello` service Docker image with the correct Docker tag.
+
+- Go to job configured at step 1 and hit `Configure`
+- Add the section below under `Build Steps -> Add build step -> Execute Shell`
 ```bash
 export MAJOR_VERSION=`git tag | cut -d . -f 1`
 export MINOR_VERSION=`git tag | cut -d . -f 2`
 export PATCH_VERSION=`git tag | cut -d . -f 3`
 ## Increment minor version in order to create a new one
-export NEW_MINOR_VERSION="$((MINOR_VERSION + 1))"
+export NEW_MINOR_VERSION=$((MINOR_VERSION + 1))
 export IMAGE_VERSION=$MAJOR_VERSION.$NEW_MINOR_VERSION.$PATCH_VERSION
 ## Build a new image with the new version tag
-docker build -t hello-img:$IMAGE_VERSION .
+docker build -t hello-img:$IMAGE_VERSION -f /Dockerfile .
 ```
+- Run the Jenkins job again. It should finish with `Success`.
 
 #### 3. Publishing image to public docker hub
 - Got to [docker hub](https://hub.docker.com) and create a free account
@@ -40,7 +82,7 @@ docker build -t hello-img:$IMAGE_VERSION .
 ```
 to
 ```bash
-docker build -t <username>/hello-img:$IMAGE_VERSION .
+docker build -t <username>/hello-img:$IMAGE_VERSION -f /Dockerfile .
 ```
 - Add the following two lines at the end of the shell script
 ```bash
@@ -49,10 +91,12 @@ docker login docker.io -u <username> -p <password>
 ## Publish the new image to a public repository
 docker push <username>/hello-img:$IMAGE_VERSION
 ```
+- Run the Jenkins job again. It should finish with `Success`.
 
 #### 4. Use a Jenkinsfile to do the steps above
-- Fetch the upstream latest main. You will have a `Jenkinsfile` on the root code.
-- Add an [Organization Scan](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your github organization
+- Add new Jenkins Global credentials for Docker hub, with id `docker_password`
+- Fetch the upstream latest main. You will have a `Jenkinsfile` in the `infrastructure` folder.
+- Add an [Organization Folder](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your Github Organization
 - Add the organization name under Projects -> Github Organization -> owner and save the config
 - Scan organization and check the new automated job created and its status. If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`
 - Similar, if you have multiple branches on your repository, you can use a regex on the `branches` field.
