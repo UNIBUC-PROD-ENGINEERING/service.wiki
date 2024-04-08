@@ -50,7 +50,7 @@ For this step, we will use minikube to create a local Kubernetes cluster since w
 [https://kubernetes.io/docs/tasks/tools/#kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl)
 2. Install minikube and start a cluster:
 [https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
-3. Add the kubernetes files from [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/tree/main/kubernetes) to your repository. Update the container config from hello.yaml as follows:
+3. Add the kubernetes files from [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/tree/main/infrastructure/kubernetes) to your repository. Update the container config from hello.yaml as follows:
 - Change `image: robertpoziumschi/hello-img-pipeline:v1.2.0` with your repository and image name and version. The version needs to be updated every time a commit is pushed to main.
 Note: There are some templating scripts for this in order to avoid editing the manifests files each time, [Helm](https://helm.sh/) is one of them and the most popular in Kubernetes world.
 
