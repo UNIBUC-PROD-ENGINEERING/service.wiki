@@ -39,7 +39,7 @@ First, we need to change `docker-compose.yml` to fetch the `hello-img` from dock
 image: alinaeftn/hello-img:${IMAGE_TAG}
 ```
 - Remove the `build .` step from `docker-compose.yml`
-- Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker-compose up -d hello`
+- Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker-compose up -d hello"`
 
 
 ### 3. Run the integration tests
