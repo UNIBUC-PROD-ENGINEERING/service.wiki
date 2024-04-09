@@ -45,7 +45,7 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 docker ps           #get container id
 docker kill <id>    #kill the container
 ```
-After this you can run the pipeline
+After this you can run the pipeline.
 
 ### 3. Run the integration tests
 - Add a new stage in Jenkinsfile that executes `./gradlew testE2E`.
