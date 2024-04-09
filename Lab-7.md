@@ -31,7 +31,7 @@ For this part we'll need docker compose in Jenkins. In `docker-compose.yml` go t
 ```yaml
 - /usr/libexec/docker/cli-plugins/docker-compose:/usr/libexec/docker/cli-plugins/docker-compose
 ```
-Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
+This will allow Jenkins to use the docker compose from CodeSpace. Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
 
 First, we need to change `docker-compose.yml` to fetch the `hello-img` from docker hub.
 - Add the artifact repository tag `<your_username>` to the `hello-img` and also the `${IMAGE_TAG}` version like this
@@ -39,7 +39,7 @@ First, we need to change `docker-compose.yml` to fetch the `hello-img` from dock
 image: alinaeftn/hello-img:${IMAGE_TAG}
 ```
 - Remove the `build .` step from `docker-compose.yml`
-- Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker-compose up -d hello"`
+- Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d hello"`
 
 
 ### 3. Run the integration tests
