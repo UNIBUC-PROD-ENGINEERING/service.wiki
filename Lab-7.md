@@ -77,7 +77,7 @@ minikube start
 Note: There are some templating scripts for this in order to avoid editing the manifests files each time, [Helm](https://helm.sh/) is one of them and the most popular in Kubernetes world.
 
 #### Steps:
-0. Run `./stop.sh` if not done yet.
+0. Kill again the currently running container for your application and for database, if still running.
 1. Deploy the database. The database is deployed once, when we start the project. It is a best practice to have scripts for deploying and initializing it, but those scripts will not stay in the CI/CD pipeline since we don't need to deploy it each time.
     ```bash
     kubectl apply -f mongo.yaml
