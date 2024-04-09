@@ -98,7 +98,9 @@ docker push <username>/hello-img:$IMAGE_VERSION
 - Fetch the upstream latest main. You will have a `Jenkinsfile` in the `infrastructure` folder.
 - Add an [Organization Folder](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your Github Organization
 - Add the organization name under Projects -> Github Organization -> owner and save the config
-- Scan organization and check the new automated job created and its status. If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`
+- Scan organization and check the new automated job created and its status. Because you did not specified any user(anonymous access) you might see that the request quota towards Github is not enough. In order to fix this create new credentials in Jenkins 
+
+ If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`
 - Similar, if you have multiple branches on your repository, you can use a regex on the `branches` field.
 - Add a new stage in Jenkinsfile to publish the artifact to doker hub. E.g. for tagging the image:
 ```
