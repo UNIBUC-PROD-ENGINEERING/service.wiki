@@ -31,7 +31,14 @@ For this part we'll need docker compose in Jenkins. In `docker-compose.yml` go t
 ```yaml
 - /usr/libexec/docker/cli-plugins/docker-compose:/usr/libexec/docker/cli-plugins/docker-compose
 ```
-This will allow Jenkins to use the docker compose from CodeSpace. Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
+This will allow Jenkins to use the docker compose from CodeSpace. 
+- In `docker-compose.yml` go to `jenkins` service and add after `user: 0:0` the snippet:
+```yaml
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+```
+This is needed for step 3 but added here in order to restart the container only once.
+Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
 
 First, we need to change `docker-compose.yml` to fetch the `hello-img` from docker hub.
 - Add the artifact repository tag `<your_username>` to the `hello-img` and also the `${IMAGE_TAG}` version like this
@@ -54,11 +61,7 @@ After this you can run the pipeline.
 2. end to end test class
 
 You can read more about `host.docker.internal` [here](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host).
-- In `docker-compose.yml` go to `jenkins` service and add after `user: 0:0` the snippet:
-```yaml
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-```
+
 ### [BONUS] Use Kubernetes for deployment:
 
 In a real world, the deployment doesn't stay on the same machine with the CI Server. The deployments are done on clusters in cloud, on virtual machines in cloud or on physical servers maintained by the system administrators.   
