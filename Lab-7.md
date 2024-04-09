@@ -27,6 +27,10 @@ sh "git push https://$GITHUB_TOKEN@github.com/<username>/service.git ${env.IMAGE
 ```
 
 ### 2. Run the application
+For this part we'll need docker compose in Jenkins. In `docker-compose.yml` go to `Jenkins` service -> volumes and add 
+```yaml
+- /usr/libexec/docker/cli-plugins/docker-compose:/usr/libexec/docker/cli-plugins/docker-compose
+```
 First, we need to change `docker-compose.yml` to fetch the `hello-img` from docker hub.
 - Add the artifact repository tag `<your_username>` to the `hello-img` and also the `${IMAGE_TAG}` version like this
 ```yaml
