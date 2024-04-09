@@ -87,20 +87,24 @@ Note: There are some templating scripts for this in order to avoid editing the m
     kubectl get deployment mongo
     ```
 
-2. Change the deployment stage in your Jenkinsfile to use the Kubernetes config file instead of Docker Compose.  
+2. Deploy the application:  
     ```bash
-    sh 'kubectl apply -f kubernetes/hello.yaml'
+    kubectl apply -f hello.yaml
     ```
 
-3. Push changes to repository.
+- Check the deployment is up and running:  
+    ```bash
+    kubectl get deployment hello
+    ```
 
 4. Create a tunnel between the minikube cluster and localhost by running:  
     ```bash
-    minikube tunnel
+    minikube service hello --url
     ```  
-    This is necessary in order to have access to your service from localhost.
-
-5. Run your Jenkins job and check that the application has been successfully deployed.
+    This is necessary in order to have access to your service from localhost. Get the returned url and use it to call your application:
+```bash
+curl <url>//hello-world
+```
 
 6. Run `kubectl get services` and look at the differences between the two services you created (mongo and hello in our example).
 
