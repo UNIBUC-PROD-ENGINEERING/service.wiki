@@ -38,9 +38,9 @@ First, we need to change `docker-compose.yml` to fetch the `hello-img` from dock
 ```yaml
 image: alinaeftn/hello-img:${IMAGE_TAG}
 ```
-- Remove the `build .` step from `docker-compose.yml`
-- Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d hello"`
-- Before running the pipeline kill the currently running container for your application.
+- Remove the `build .` step from `docker-compose.yml`. Change `MONGODB_CONECTION_URL` to `mongodb://root:example@mongo:27017/` so the service can access now the database based on its name.
+- Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d hello mongo"`
+- Before running the pipeline kill the currently running container for your application and for database.
 ```bash
 docker ps           #get container id
 docker kill <id>    #kill the container
