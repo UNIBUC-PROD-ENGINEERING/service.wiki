@@ -2,7 +2,7 @@
 
 ### 1. Adding a tag to the git repository
 In order to provide continuous delivery of new software, we need to add the tag with the new release version that the Jenkins build creates for new code to the git repository. This way, we will ensure that next time a new version of the image will be created.
-- Add a new secret in Jenkins named `github_token`. It will be used to push to your git repository. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one.
+- [Do this only if it was not done in the last lab.] Add a new secret in Jenkins named `github_token`. It will be used to push to your git repository. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one.
 - Add a new environment variable in Jenkinsfile called `GITHUB_TOKEN` that reads from the previous created secret:
 ```bash
  environment {
