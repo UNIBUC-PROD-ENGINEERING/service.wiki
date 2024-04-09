@@ -67,11 +67,11 @@ You can read more about `host.docker.internal` [here](https://docs.docker.com/de
 In a real world, the deployment doesn't stay on the same machine with the CI Server. The deployments are done on clusters in cloud, on virtual machines in cloud or on physical servers maintained by the system administrators.   
 For this step, we will use minikube to create a local Kubernetes cluster since we do not have access to cloud infrastructure.
 
-#### Prerequisites:
-1. Install kubectl:
-[https://kubernetes.io/docs/tasks/tools/#kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl)
-2. Install minikube and start a cluster:
-[https://minikube.sigs.k8s.io/docs/start/](https://minikube.sigs.k8s.io/docs/start/)
+#### Prerequisites
+1. Start a minikube cluster: Read more about Minikube [here](https://minikube.sigs.k8s.io/docs/start/).
+```bash
+minikube start
+```
 3. Add the kubernetes files from [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/tree/main/infrastructure/kubernetes) to your repository. Update the container config from hello.yaml as follows:
 - Change `image: robertpoziumschi/hello-img-pipeline:v1.2.0` with your repository and image name and version. The version needs to be updated every time a commit is pushed to main.
 Note: There are some templating scripts for this in order to avoid editing the manifests files each time, [Helm](https://helm.sh/) is one of them and the most popular in Kubernetes world.
@@ -128,5 +128,6 @@ Note: There are some templating scripts for this in order to avoid editing the m
 
 
 ### Helpful links
+- [kubectl](https://kubernetes.io/docs/tasks/tools/#kubectl)
 - [Adding a secret](https://www.jenkins.io/doc/book/using/using-credentials/#adding-new-global-credentials) to Jenkins
 - [Kubernetes getting started](https://kubernetes.io/docs/setup/)
