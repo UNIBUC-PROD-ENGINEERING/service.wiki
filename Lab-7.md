@@ -68,11 +68,11 @@ In a real world, the deployment doesn't stay on the same machine with the CI Ser
 For this step, we will use minikube to create a local Kubernetes cluster since we do not have access to cloud infrastructure.
 
 #### Prerequisites
-1. Start a minikube cluster: Read more about Minikube [here](https://minikube.sigs.k8s.io/docs/start/).
+1. Start a minikube cluster. Read more about Minikube [here](https://minikube.sigs.k8s.io/docs/start/).
 ```bash
 minikube start
 ```
-3. Add the kubernetes files from [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/tree/main/infrastructure/kubernetes) to your repository. Update the container config from hello.yaml as follows:
+3. Check the kubernetes files from `infrastructure/kubernetes/` directory. Update the container config from hello.yaml as follows:
 - Change `image: robertpoziumschi/hello-img-pipeline:v1.2.0` with your repository and image name and version. The version needs to be updated every time a commit is pushed to main.
 Note: There are some templating scripts for this in order to avoid editing the manifests files each time, [Helm](https://helm.sh/) is one of them and the most popular in Kubernetes world.
 
