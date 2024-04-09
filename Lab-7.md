@@ -23,7 +23,7 @@ script {
 - Add the following two commands in Jenkinsfile under the steps from the stage that pushes the artifact to docker hub:
 ```bash
 sh "git tag ${env.IMAGE_TAG}"
-sh "git push https://$GITHUB_TOKEN@github.com/alinaeftn/service.git ${env.IMAGE_TAG}"
+sh "git push https://$GITHUB_TOKEN@github.com/<username>/service.git ${env.IMAGE_TAG}"
 ```
 
 ### 2. Run the application
