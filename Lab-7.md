@@ -56,7 +56,7 @@ After this you can run the pipeline.
 
 ### 3. Run the integration tests
 - Add a new stage in Jenkinsfile that executes `./gradlew testE2E`.
-- Because the containers start in Jenkins there `localhost` has to be replaced with `host.docker.internal` in all configs, at least in: 
+- Because the containers start in Jenkins `localhost` has to be replaced with `host.docker.internal` in all configs, at least in: 
 1. src/main/resources/application.properties
 2. end to end test class
 
