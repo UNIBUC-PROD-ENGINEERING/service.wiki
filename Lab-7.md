@@ -40,7 +40,12 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 ```
 - Remove the `build .` step from `docker-compose.yml`
 - Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d hello"`
-
+- Before running the pipeline kill the currently running container for your application.
+```bash
+docker ps           #get container id
+docker kill <id>    #kill the container
+```
+After this you can run the pipeline
 
 ### 3. Run the integration tests
 - Add a new stage in Jenkinsfile that executes `./gradlew testE2E`.
