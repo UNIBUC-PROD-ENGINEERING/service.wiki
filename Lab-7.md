@@ -47,7 +47,7 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 ```
 - Remove the `build .` step from `docker-compose.yml`.
 - Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d hello mongo"`
-- Before running the pipeline kill the currently running container for your application and for database.
+- Before running the pipeline kill the currently running container for your application and for database. Do not use `./stop.sh` because that will stop jenkins also. Also be careful not to kill jenkins by yourself. 
 ```bash
 docker ps           #get container id
 docker kill <id>    #kill the container
