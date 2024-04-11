@@ -36,12 +36,7 @@ The purpose of this lab is to:
 #### FAQ
 
 The monitoring stack is a distributed system which requires several containers to spin up.
-If you encounter general slowness in your work environment, here are a few tips:
-- add additional resources CPU/mem to your VM (if possible)
-- restart the docker engine by running `systemctl restart docker`
-- comment out in the monitoring/docker-compose.yml all components except: prometheus, grafana and alertmanager
-
-An alternative to Ubuntu in VM for Windows users is to use the Ubuntu on WSL [Windows Subsystem for Linux](https://ubuntu.com/wsl)
+If you encounter general slowness in your work environment make sure you're not using the standard environment with 2 CPUs.
 
 #### Breakdown
 
@@ -79,8 +74,8 @@ Explore:
 2. Grafana UI available at [http://localhost:3000](http://localhost:3000)
 
 - a Dashboards -> containers / Cadvisor exporter
-- b Dashboards -> app / SpringBoot APM Dashboard
-- c Dashboards -> app / Hello App Monitoring
+- b Dashboards -> app / SpringBoot APM Dashboard -> currently has no data
+- c Dashboards -> app / Hello App Monitoring -> currently has no data
 - d Configuaration -> Datasources
  
 3. cAdvisor UI available at [http://localhost:8081/containers](http://localhost:8081/containers)
