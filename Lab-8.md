@@ -30,12 +30,12 @@ The purpose of this lab is to:
 
 - start monitoring stack
   ```
-  ./start.sh
+  ./start_with_monitoring.sh
   ```
 
 - stop monitoring stack
   ```
-  ./stop.sh
+  ./stop_with_monitoring.sh
   ```
 
 #### FAQ
