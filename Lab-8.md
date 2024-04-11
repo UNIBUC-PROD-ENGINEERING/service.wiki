@@ -16,20 +16,10 @@ The purpose of this lab is to:
   ```
   docker plugin install grafana/loki-docker-driver:2.4.1 --alias loki --grant-all-permissions
   ```
-- Clone the monitoring repo next to your service, by running in your workspace folder:
-  ```
-  git clone https://github.com/UNIBUC-PROD-ENGINEERING/monitoring.git
-  # or if you use SSH keys
-  # git clone git@github.com:UNIBUC-PROD-ENGINEERING/monitoring.git
-  ```
 
 - Important note for Ubuntu users:
 
    > Make sure to apply [these changes](https://github.com/UNIBUC-PROD-ENGINEERING/monitoring/commit/b094728f7d05a55d08c0a48fd0c838b3e202f2ab) to your monitoring and service docker-compose files.
-
-- Important note for Windows users:
-
-  > We recommend using [Ubuntu on WSL (Windows Subsystem for Linux)](https://ubuntu.com/wsl) 
 
 
 ### Monitoring stack
