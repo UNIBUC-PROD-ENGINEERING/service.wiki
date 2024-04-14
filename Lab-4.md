@@ -30,33 +30,107 @@ Open the _build.gradle_ file and configure it for JUnit.
 
 ```
 
-# Create tests
+# Create unit tests
 
 In IntelliJ, you can create a test class directly from the source code.
 Just place the caret at the class definition for which you want to create the test, press Alt+Enter, and then select Create Test.
 
-Example
+### Unit Tests configuration
+```java
+class GreetingsControllerTest {
+
+    // Declares a mock object of type GreetingsService to simulate behavior during testing.
+    @Mock
+    private GreetingsService greetingsService;
+
+    // Injects mock dependencies into the GreetingsController instance to be tested.
+    @InjectMocks
+    private GreetingsController greetingsController;
+
+    // Declares a MockMvc object, which provides methods for sending HTTP requests to the controller and validating the responses.
+    private MockMvc mockMvc;
+
+    // This method is annotated with @BeforeEach, indicating that it runs before each test method. It initializes the mocks using 
+    // MockitoAnnotations.openMocks(this), and sets up the MockMvc instance by building a standalone setup of the GreetingsController using 
+    // MockMvcBuilders.standaloneSetup(greetingsController).build().
+    @BeforeEach
+    public void setUp() {
+        MockitoAnnotations.openMocks(this);
+        mockMvc = MockMvcBuilders.standaloneSetup(greetingsController).build();
+    }
 ```
-package ro.unibuc.hello;
 
-import org.junit.jupiter.api.Assertions;
-import org.junit.jupiter.api.Test;
-import org.springframework.boot.test.context.SpringBootTest;
-import ro.unibuc.hello.dto.Greeting;
+### Unit Tests Examples
+```java
+ @Test
+    void test_getAllGreetings() throws Exception {
+        // Arrange
+        List<Greeting> greetings = Arrays.asList(new Greeting("1", "Hello"), new Greeting("2", "Hi"));
+        when(greetingsService.getAllGreetings()).thenReturn(greetings);
 
-@SpringBootTest
-class GreetingTests {
-    Greeting myGreeting = new Greeting(1, "John");
+        // Act & Assert
+        mockMvc.perform(get("/greetings"))
+            .andExpect(status().isOk())
+            .andExpect(jsonPath("$[0].id").value("1"))
+            .andExpect(jsonPath("$[0].content").value("Hello"))
+            .andExpect(jsonPath("$[1].id").value("2"))
+            .andExpect(jsonPath("$[1].content").value("Hi"));
+    }
 
     @Test
-    void test_content(){
-        Assertions.assertSame("John", myGreeting.getContent());
+    void test_createGreeting() throws Exception {
+        // Arrange
+        Greeting newGreeting = new Greeting("1", "Hello, World!");
+        when(greetingsService.saveGreeting(any(Greeting.class))).thenReturn(newGreeting);
+    
+        // Act & Assert
+        mockMvc.perform(post("/greetings")
+               .content("{\"content\":\"Hello, World!\"}")
+               .contentType(MediaType.APPLICATION_JSON))
+               .andExpect(status().isOk())
+               .andExpect(jsonPath("$.id").value("1"))
+               .andExpect(jsonPath("$.content").value("Hello, World!"));
     }
+    
     @Test
-    void test_id(){
-        Assertions.assertEquals(1, myGreeting.getId());
+    void test_updateGreeting() throws Exception {
+        // Arrange
+        String id = "1";
+        Greeting updatedGreeting = new Greeting(id, "Updated Greeting");
+        when(greetingsService.updateGreeting(eq(id), any(Greeting.class))).thenReturn(updatedGreeting);
+    
+        // Act & Assert
+        mockMvc.perform(put("/greetings/{id}", id)
+               .content("{\"content\":\"Updated Greeting\"}")
+               .contentType(MediaType.APPLICATION_JSON))
+               .andExpect(status().isOk())
+               .andExpect(jsonPath("$.id").value("1"))
+               .andExpect(jsonPath("$.content").value("Updated Greeting"));
     }
-}
+    
+    @Test
+    void test_deleteGreeting() throws Exception {
+        String id = "1";
+        Greeting greeting = new Greeting(id, "Hello");
+        when(greetingsService.saveGreeting(any(Greeting.class))).thenReturn(greeting);
+    
+        // add greeting
+        mockMvc.perform(post("/greetings")
+               .content("{\"content\":\"Hello\"}")
+               .contentType(MediaType.APPLICATION_JSON))
+               .andExpect(status().isOk());
+    
+        // delete greeting
+        mockMvc.perform(delete("/greetings/{id}", id))
+               .andExpect(status().isOk());
+    
+        verify(greetingsService, times(1)).deleteGreeting(id);
+    
+        // check if greeting is deleted
+        mockMvc.perform(get("/greetings"))
+               .andExpect(status().isOk())
+               .andExpect(jsonPath("$").isEmpty());
+    }
 
 ```
 
@@ -102,6 +176,9 @@ To run tests with coverage in the terminal, we can use the [jacoco gradle plugin
 ```
 
 A HTML coverage report will be generated in `./build/reports/jacoco/test/html/index.html`
+The coverage can be visualised by using "Live Server Extension": right click on reports and go index.html folder.
+<img width="1104" alt="image" src="https://github.com/UNIBUC-PROD-ENGINEERING/service/assets/61597725/561bc5d2-6f59-451d-814e-52b0f9539431">
+
 
 ---
 
