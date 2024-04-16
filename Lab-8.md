@@ -64,34 +64,34 @@ Note: the monitoring system can be further extended with a large variety of [oth
 
 Explore:
 
-1. Prometheus UI available at [http://localhost:9090](http://localhost:9090)
+1. Prometheus UI available at port 9090
 - a Alerts (alerts definition)
 - b Graph (PromQL)
 - c Status -> TSDB Status (stats about underlying time series database)
 - d Status -> Configuration (configuration info for prometheus server)
 - e Status -> Targets (target OpenMetrics exporters to scrape in a pull fashion)
 
-2. Grafana UI available at [http://localhost:3000](http://localhost:3000)
+2. Grafana UI available at port 3000
 
 - a Dashboards -> containers / Cadvisor exporter
 - b Dashboards -> app / SpringBoot APM Dashboard -> currently has no data
 - c Dashboards -> app / Hello App Monitoring -> currently has no data
 - d Configuaration -> Datasources
  
-3. cAdvisor UI available at [http://localhost:8081/containers](http://localhost:8081/containers)
-- also check [http://localhost:8081/metrics](http://localhost:8081/metrics)
+3. cAdvisor UI available at port 8081 /containers
+- also check port 8081/metrics
 
-4. Mongo Prometheus Exporter available at [http://localhost:9001](http://localhost:9001)
-- also check [http://localhost:9001/metrics](http://localhost:9001/metrics)
+4. Mongo Prometheus Exporter available at port 9001
+- also check port 9001 /metrics
 
-5. Alert Manager UI available at [http://localhost:9093](http://localhost:9093)
+5. Alert Manager UI available at port 9093
 - a Alerts
 - b Silences
 - c Status -> Config
 
 #### B. Instrument your application with custom metrics
 
-1. Inspect the following [changes](https://github.com/UNIBUC-PROD-ENGINEERING/service/pull/16/files) applied to the original hello world Spring boot app:
+1. Inspect the following [changes](https://github.com/UNIBUC-PROD-ENGINEERING/service/pull/151/files) applied to the original hello world Spring boot app:
 - expose metrics in the OpenMetrics format from within the application by setting in `application.properties`
   ```
   management.endpoint.prometheus.enabled=true
@@ -120,9 +120,9 @@ option B (preferred)
    # TYPE http_server_requests_seconds summary
    ```
 
-5. Open the [Prometheus Server > Graph](http://localhost:9090/graph) and write down a metric/your custom metric. It should be plotted and viewable in a time series fashion
+5. Open the Prometheus Server > Graph (port 9090 /graph) and write down a metric/your custom metric. It should be plotted and viewable in a time series fashion
 
-6. Open Grafana [http://localhost:3000](http://localhost:3000) and follow [this tutorial](https://grafana.com/go/webinar/getting-started-with-grafana/?pg=docs-grafana&plcmt=footer-resources-1) for setting up your first dashboard
+6. Open Grafana (port 3000) and follow [this tutorial](https://grafana.com/go/webinar/getting-started-with-grafana/?pg=docs-grafana&plcmt=footer-resources-1) for setting up your first dashboard
 
 #### C. Instrument your application with custom logs [Bonus]
 
