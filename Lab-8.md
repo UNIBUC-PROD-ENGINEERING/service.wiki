@@ -12,9 +12,7 @@ The purpose of this lab is to:
 
 ### Prerequisites
 
-- You do not need any changes done in the last 2 labs(With Jenkins). Go back to [06c56b4](https://github.com/UNIBUC-PROD-ENGINEERING/service/commit/06c56b407797f706bf490d773b1e8dbb0fac6bc8) commit.
 - Run `make build`.
-- Make sure to apply [these changes](https://github.com/UNIBUC-PROD-ENGINEERING/monitoring/commit/b094728f7d05a55d08c0a48fd0c838b3e202f2ab) to your monitoring and service docker-compose files.
 
 
 ### Monitoring stack
