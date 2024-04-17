@@ -120,7 +120,7 @@ option B (preferred)
 
 5. Open the Prometheus Server > Graph (port 9090 /graph) and write down a metric/your custom metric. It should be plotted and viewable in a time series fashion
 
-6. Open Grafana (port 3000) and follow [this tutorial](https://grafana.com/go/webinar/getting-started-with-grafana/?pg=docs-grafana&plcmt=footer-resources-1) for setting up your first dashboard
+6. Open Grafana (port 3000) and follow [this tutorial](https://grafana.com/docs/grafana/v8.4/getting-started/getting-started/#step-3-create-a-dashboard) for setting up your first dashboard
 
 #### C. Instrument your application with custom logs [Bonus]
 
