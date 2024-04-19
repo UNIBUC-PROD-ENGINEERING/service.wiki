@@ -6,69 +6,93 @@ In this lab, you'll extend the suite of tests in your project by adding integrat
 
 The integration tests need to start up a container to execute the test cases. 
 
+Using TestContainers for running tests with MongoDB involves spinning up a separate container specifically for testing purposes. 
+
 Additional setup is required for this:
 
-`@SpringBootTest` annotation is used when we need to bootstrap the entire container. The annotation works by creating the ApplicationContext that will be utilized in our tests. This means we can `@Autowire` any bean that's picked up by component scanning into our test:
-
 ```
-// integration between two components: informationRepository and helloWorldService
+// integration between two components: `GreetingsService` and `GreetingsController` (the requests are made using mockMvc)
+// Annotation to specify that this class contains integration tests for Spring Boot application.
 @SpringBootTest
-class HelloWorldServiceTestIT {
+// Annotation to automatically configure a MockMvc instance.
+@AutoConfigureMockMvc
+// Annotation to enable Testcontainers support.
+@Testcontainers
+// Tagging this test class as an integration test for categorization.
+@Tag("IntegrationTest")
+public class GreetingsControllerIntegrationTest {
 
+    // Declaring a Testcontainers MongoDB container.
+    @Container
+    public static MongoDBContainer mongoDBContainer = new MongoDBContainer("mongo:5.0.2")
+            // Exposing port 27017 from the MongoDB container.
+            .withExposedPorts(27017)
+            // Setting environment variables for MongoDB initialization.
+            .withEnv("MONGO_INITDB_ROOT_USERNAME","root") // username
+            .withEnv("MONGO_INITDB_ROOT_PASSWORD", "example") // password
+            .withEnv("MONGO_INITDB_DATABASE", "testdb") // database name
+            .withCommand("--auth"); // enabling authentication
+
+    // Method executed once before all tests to start the MongoDB container.
+    @BeforeAll
+    public static void setUp() {
+        mongoDBContainer.start();
+    }
+
+    // Method executed once after all tests to stop the MongoDB container.
+    @AfterAll
+    public static void tearDown() {
+        mongoDBContainer.stop();
+    }
+
+    // Method to dynamically set MongoDB connection properties for the test environment.
+    @DynamicPropertySource
+    static void setProperties(DynamicPropertyRegistry registry) {
+        // Constructing MongoDB connection URL with username, password, and mapped port.
+        final String MONGO_URL = "mongodb://root:example@localhost:";
+        final String PORT = String.valueOf(mongoDBContainer.getMappedPort(27017));
+
+        // Adding MongoDB connection URL property to the registry.
+        registry.add("mongodb.connection.url", () -> MONGO_URL + PORT);
+    }
+
+    // Autowiring MockMvc instance for HTTP request simulation.
     @Autowired
-    InformationRepository informationRepository;
+    private MockMvc mockMvc;
 
+    // Autowiring GreetingsService for interacting with the MongoDB database.
     @Autowired
-    HelloWorldService helloWorldService;
+    private GreetingsService greetingsService;
 
+    // Method executed before each test to clean up and add test data to the database.
+    @BeforeEach
+    public void cleanUpAndAddTestData() {
+        // Creating test Greeting objects.
+        Greeting greeting1 = new Greeting("1", "Hello 1");
+        Greeting greeting2 = new Greeting("2", "Hello 2");
+
+        // Saving test Greetings to the database via GreetingsService.
+        greetingsService.saveGreeting(greeting1);
+        greetingsService.saveGreeting(greeting2);
+    }
+
+    // Integration test to verify the endpoint for retrieving all greetings.
     @Test
-    void test_buildGreetingFromInfo_returnsGreetingWithInformation() {
-        // Arrange
-        String title = "Overview";
-
-        // Act
-        Greeting greeting = helloWorldService.buildGreetingFromInfo(title);
-
-        // Assert
-        Assertions.assertEquals(1, greeting.getId());
-        Assertions.assertEquals("Overview : This is an example of using a data storage engine" +
-                " running separately from our applications server!", greeting.getContent());
+    public void testGetAllGreetings() throws Exception {
+        mockMvc.perform(get("/greetings"))
+            // Verifying HTTP response status code is 200 OK.
+            .andExpect(status().isOk())
+            // Verifying content type is JSON.
+            .andExpect(content().contentType(MediaType.APPLICATION_JSON))
+            // Verifying there are 2 greetings returned.
+            .andExpect(jsonPath("$.length()").value(2))
+            // Verifying content of the first greeting.
+            .andExpect(jsonPath("$[0].content").value("Hello 1"))
+            // Verifying content of the second greeting.
+            .andExpect(jsonPath("$[1].content").value("Hello 2"));
     }
 }
-```
 
-To make integration testing easy to automate, we should consider leveraging the mocking support provided by Spring Boot Test:
-
-`@MockBean` creates a Mock for a specific layer: service/repository/etc, which can be used to bypass the call to the actual component:
-
-```
-// integration between framework and a developed component - helloWorldService 
-@SpringBootTest
-class HelloWorldServiceTestIT {
-
-    @MockBean
-    InformationRepository mockInformationRepository;
-
-    @Autowired
-    HelloWorldService helloWorldService;
-
-    @Test
-    void test_buildGreetingFromInfo_returnsGreetingWithInformation() {
-        // Arrange
-        String title = "Overview";
-
-        InformationEntity informationEntity = new InformationEntity(title, "other description");
-
-        when(mockInformationRepository.findByTitle(title)).thenReturn(informationEntity);
-
-        // Act
-        Greeting greeting = helloWorldService.buildGreetingFromInfo(title);
-
-        // Assert
-        Assertions.assertEquals(1, greeting.getId());
-        Assertions.assertEquals("Overview : other description!", greeting.getContent());
-    }
-}
 ```
 
 # Cucumber Spring Integration
