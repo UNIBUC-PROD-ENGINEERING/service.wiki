@@ -6,7 +6,9 @@ In this lab, you'll extend the suite of tests in your project by adding integrat
 
 The integration tests need to start up a container to execute the test cases. 
 
-Using TestContainers for running tests with MongoDB involves spinning up a separate container specifically for testing purposes. 
+Using TestContainers for running tests with MongoDB involves spinning up a separate container specifically for testing purposes. A tmp Mongo Container will be handled by Testcontainers:
+<img width="1727" alt="image" src="https://github.com/UNIBUC-PROD-ENGINEERING/service/assets/61597725/ca7f2588-82a3-4152-9ca2-19e2956e9acd">
+
 
 Additional setup is required for this:
 
