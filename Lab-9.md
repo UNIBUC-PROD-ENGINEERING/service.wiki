@@ -22,9 +22,9 @@ You will:
 ## Step 1: Grafana dashboards
 1. Access Grafana (hint: the Grafana service runs on port 3000)
 2. Create a new Dashboard
-3. From the + sign choose "`Create` -> `Dashboard` -> `Add New Panel`"
+    * From the + sign choose "`Create` -> `Dashboard` -> `Add New Panel`"
 4. Select Prometheus as datasource for the panel, and paste the metric you want to plot (e.g. `hello_info_count_total`)
-5. You can also use the Metric Browser to search or select metrics.
+    * You can also use the Metric Browser to search or select metrics.
 
 * Extra resources: [Grafana tutorial link](https://grafana.com/tutorials/grafana-fundamentals/?pg=tutorials&plcmt=results#build-a-dashboard)
 
