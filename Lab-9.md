@@ -35,7 +35,9 @@ Alerts are defined in Prometheus using "yaml" files.
 2. Correlate the example alerts with [the Prometheus yaml files](https://github.com/UNIBUC-PROD-ENGINEERING/service/tree/lab8-monitoring-example/infrastructure/prometheus)
 3. Add new alerts in any of the yaml files and restart the monitoring layer using `stop_with_monitoring.sh`/`start_with_monitoring.sh` scripts
 4. Configure the AlertManager yaml file so you get emails for when alerts are triggered, using [infrastructure/alertmanager/alertmanager.yml](https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/lab8-monitoring-example/infrastructure/alertmanager/alertmanager.yml)
-
+    * Hint: for configuring a GMail App Password, see this: https://support.google.com/mail/answer/185833?hl=en
+    * Hint: the email can be tested using non-Gmail account, like [DebugMail](https://debugmail.io) or [Mailtrap (free account)](https://mailtrap.io/) or any other testing SMTP provider you like 
+    * Hint: you can also add your own SMTP server to the `docker-compose.yml` file and use that server for sending emails
 
 ## Step 3: Create scenarios where the alerts fire
 The objective of this task is to have at least one Prometheus Alert fire, which will trigger the AlertManager instance and which in turn will send an email.
