@@ -5,7 +5,7 @@
 * Fill in the teams assignment form (_need to create one for 2025_):
   - If you're already on the list, please make sure all the data is accurate.
   - If you're not on the list, add yourself at the end of it by following the steps below:
-    1. Organize in teams of 4 people. Choose a name for your team. Register it under the _Team name_ column.
+    1. Organize in teams of 3 people. Choose a name for your team. Register it under the _Team name_ column.
       🎯 If you don't choose a team, you will be randomly assigned to one by next week.
     1. Together with the rest of the team, choose a project. You will be working on it for the whole semester, so choose wisely. The project name should be specified under the _Project_ column.
 * Throughout the semester, each team member owns and contributes to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed on under the _Contributions_ column
@@ -14,7 +14,7 @@
 
 ## Project description
 
-Once you forked the repo and decided on your project, update your service's `README.md` to include a detailed description of your service. This should be 1-2 paragraphs outlining the MVP you aim to deliver, both in terms of features and architecture, integration, etc.
+Once you forked the repo and decided on your project, update your service's `README.md` to include a detailed description of your service. This should be 1-2 paragraphs outlining what you aim to deliver, both in terms of features and also architecture, integration, etc.
 
 
 ## Project setup
