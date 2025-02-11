@@ -19,7 +19,7 @@ Once you forked the repo and decided on your project, update your service's `REA
 
 ## Project setup
 
-The starter project is a Spring-based Java project. For this course we will be using [GitHub Codespaces](https://github.com/features/codespaces) for deploying the service to a development environment. The project setup is Docker-based, so local development should be straight-forward. However, please note that lab support for local environments will be offered on a best-effort basis, due to the many moving pieces involved in each students' own setup.
+The starter project is a Java project based on Spring Boot. For this course we will be using [GitHub Codespaces](https://github.com/features/codespaces) for deploying the service to a development environment. The project setup is Docker-based, so local development should be straight-forward. However, please note that lab support for local environments will be offered on a best-effort basis, due to the many moving pieces involved in each students' own setup.
 
 You can find a quick video intro to Codespaces as it relates to this specific course on YouTube:
 
