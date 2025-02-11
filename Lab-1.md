@@ -27,9 +27,10 @@ You can find a quick video intro to Codespaces as it relates to this specific co
 
 ### GitHub setup
 
-1. [Create](https://github.com/account/organizations/new?plan=free) a [GitHub organization](https://github.com/settings/organizations) for your team. 
-1. Create a team, add your team members in it. You should then add the team to each repository you create/fork under this organization. Please provide Admin access for the team.
-1. Create a Fork for the [`UNIBUC-PROD-ENGINEERING/service`](https://github.com/UNIBUC-PROD-ENGINEERING/service) repository. Make sure you create it in your organization.
+1. [Create](https://github.com/account/organizations/new?plan=free) a [GitHub **organization**](https://github.com/settings/organizations) for your team. 
+1. Create a **team**, add your team members in it: go to your organization >> _Teams_ >> _New team_.
+1. Create a **fork** for the [`UNIBUC-PROD-ENGINEERING/service`](https://github.com/UNIBUC-PROD-ENGINEERING/service) repository. Make sure you create it in your organization.
+1. Add the team to your fork. Please provide Admin access for the team.
 1. Get familiar with [git](https://www.atlassian.com/git/tutorials). If you are already, please make sure you follow the guidelines below.
 
 
