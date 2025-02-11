@@ -43,7 +43,7 @@ In oder to complete this lab, you need to have the following installed:
 * Software as a service application will expose all functionality through APIs
 * Data will be stored and retrieved from a persistent database engine (MongoDB is the default, but you can use a relational
   database such as MySQL or PostgreSQL if you want) deployed separately from the API 
-* **The application should NOT be very complex in terms of functionality.** Focus will be on the things build around it: testing, monitoring, alerting, CI/CD.
+* **The application should NOT be very complex in terms of functionality.** (But neither too simplistic.) Focus will be on the things built around it: testing, monitoring, alerting, CI/CD.
 
 ## Useful docs
 * https://www.baeldung.com/rest-with-spring-series
