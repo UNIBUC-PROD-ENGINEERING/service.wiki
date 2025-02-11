@@ -5,17 +5,14 @@ Welcome to the Production Engineering wiki!
 * [Cristina Șerban](mailto:bratu@adobe.com)
 * [Cristina Buciu](mailto:buciu@adobe.com)
 * [Victor Grigoriu](mailto:grigoriu@adobe.com)
-* [Mihai Balan](mailto:mibalan@adobe.com)
+* [Mihai Bălan](mailto:mibalan@adobe.com)
 * [Alin Grigorescu](mailto:agrigorescu@adobe.com)
-* [Alexandru Oporanu](mailto:aoporanu@adobe.com)
 * [Andrei Moiceanu](mailto:amoiceanu@adobe.com)
 * [Cristian Mărgineanu](mailto:marginea@adobe.com)
 
 ## Schedule
 
-* Course - Thursday, 08:00-10:00, Room 1
-* Lab - Gr_1, Thursday, 10:00-12:00, L-309
-* Lab - Gr_2, Friday, 10:00-12:00, L-308
+* TBD
 
 ## Overall laboratory objectives
 
