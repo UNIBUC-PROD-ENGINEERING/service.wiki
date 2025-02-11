@@ -43,20 +43,23 @@ You can find a quick video intro to Codespaces as it relates to this specific co
   git checkout <branch_name>    # change current working branch to <branch_name>
   ```
 * Create a pull request from it against the “main” branch. Always use PRs to merge your work into the "main" branch.
-  ```bash
-  git status                                # check all the changes in the current branch
-  git add .                                 # add all the current changes in the next commit
-  git add file1 file2                       # all only changes from file1 and file2 in the next commit
-  git commit -m "<relevant commit message>" # make the commit
+```bash
+git status                                # check all the changes in the current branch
+git add .                                 # add all the current changes in the next commit
+git add file1 file2                       # all only changes from file1 and file2 in the next commit
+git commit -m "<relevant commit message>" # make the commit
 
-  #make sure you have the latest changes on the main branch (or the branch against which you want to open the PR)
-  git fetch
-  git pull origin main:main
+# make sure you have the latest changes on the main branch
+# (or the branch against which you want to open the PR)
+git fetch
+git pull origin main:main
 
-  git rebase master # make sure the current working branch is up to date with the main branch (or the branch against which you want to open the PR)
+# make sure the current working branch is up to date with the main branch
+# (or the branch against which you want to open the PR)
+git rebase main 
 
-  git push origin <branch_name>:<branch_name>
-  ```
+git push origin <branch_name>:<branch_name>
+```
 * Use the following naming convention for your branches:
   * e.g. `feature/add-login`
   * e.g. `bugfix/fix-login`
@@ -64,4 +67,4 @@ You can find a quick video intro to Codespaces as it relates to this specific co
   * e.g. `[DOC] Add details to Readme.md`
   * e.g. `[API] Add login feature`
 * Reduce all commits to 1 on your feature branch before merging the PR (using rebase and squash).
-* Each PR must be reviewed and approved by at least one team member before being merged into the main branch. 
+* Each PR must be reviewed and approved by at least one other team member before being merged into the `main` branch. 
