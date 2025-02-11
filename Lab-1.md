@@ -2,7 +2,7 @@
 
 ## Teams assignments
 
-* Fill in the [teams assignment form](https://docs.google.com/spreadsheets/d/14BRxordlWwpxtTDZDOau8Q-kI_7wcIqNJ0iI98EgV3E/edit?usp=sharing):
+* Fill in the teams assignment form (_need to create one for 2025_):
   - If you're already on the list, please make sure all the data is accurate.
   - If you're not on the list, add yourself at the end of it by following the steps below:
     1. Organize in teams of 4 people. Choose a name for your team. Register it under the _Team name_ column.
