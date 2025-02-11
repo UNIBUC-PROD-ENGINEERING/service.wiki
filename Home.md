@@ -19,7 +19,7 @@ Welcome to the Production Engineering wiki!
 
 ## Overall laboratory objectives
 
-* Work in teams of 3-4 people
+* Work in teams of 3 people
 * Build a Software as a Service application exposing APIs to external clients
 * Use a SQL/NoSQL database for permanent storage
 * Expose APIs implementing different functionality
