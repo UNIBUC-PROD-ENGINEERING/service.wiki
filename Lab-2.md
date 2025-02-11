@@ -6,11 +6,11 @@ In oder to complete this lab, you need to have the following installed:
 <details><summary>If you want to run everything locally</summary>
 
 - [git](https://git-scm.com/downloads)
-- java 11
+- java 21
 - [docker](https://www.docker.com/products/docker-desktop/)
 - make
 - [IntelliJ](https://www.jetbrains.com/idea/download/#section=mac)
-- [Postman](https://www.postman.com/downloads/)
+- [Postman](https://www.postman.com/downloads/) (or any other tool to create & send HTTP requests; `curl` works just fine)
 - [Gradle](https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/documentation/GRADLE.md)
 
 </details>
