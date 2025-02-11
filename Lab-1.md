@@ -29,8 +29,11 @@ You can find a quick video intro to Codespaces as it relates to this specific co
 
 1. [Create](https://github.com/account/organizations/new?plan=free) a [GitHub **organization**](https://github.com/settings/organizations) for your team. 
 1. Create a **team**, add your team members in it: go to your organization >> _Teams_ >> _New team_.
-1. Create a **fork** for the [`UNIBUC-PROD-ENGINEERING/service`](https://github.com/UNIBUC-PROD-ENGINEERING/service) repository. Make sure you create it in your organization.
-1. Add the team to your fork. Please provide Admin access for the team.
+1. Create a **fork** for the [`UNIBUC-PROD-ENGINEERING/service`](https://github.com/UNIBUC-PROD-ENGINEERING/service) repository
+   by going [here](https://github.com/UNIBUC-PROD-ENGINEERING/service/fork) (or by using the _Fork_ button). Make sure you create it
+   in your organization.
+1. Add the team to your fork by going to your fork >> _Settings_ >> _Collaborators and teams_ >> _Manage access_ >> _Add teams_.
+   Make sure you choose the _Admin_ role.
 1. Get familiar with [git](https://www.atlassian.com/git/tutorials). If you are already, please make sure you follow the guidelines below.
 
 
