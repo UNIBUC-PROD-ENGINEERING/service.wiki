@@ -20,13 +20,13 @@ In oder to complete this lab, you need to have the following installed:
 * We will go in detail over each piece in the code example
     * How the `build.gradle` file is structured and what does it contain
     * How are API endpoints managed using Spring Boot
-    * How is the interaction with MongoDB happening, _i.e._ how do you insert and extract data
+    * How the interaction with MongoDB happens, _i.e._ how you insert and extract data
     * How we configure application properties like MongoDB endpoint
 
 * Build the code and run it in debug mode
     * Start MongoDB ADMIN, add data to MongoDB and query it from the application API
 * Discuss where and how you can extend the application
-* Introduce [Thunder Client](https://www.thunderclient.com/) as API testing tool
+* Introduce [REST Client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) as an API testing tool
 
 ## Discussions with each team
 
@@ -43,7 +43,7 @@ In oder to complete this lab, you need to have the following installed:
 * Software as a service application will expose all functionality through APIs
 * Data will be stored and retrieved from a persistent database engine (MongoDB is the default, but you can use a relational
   database such as MySQL or PostgreSQL if you want) deployed separately from the API 
-* **The application should NOT be very complex in terms of functionality.** (But neither too simplistic.) Focus will be on the things built around it: testing, monitoring, alerting, CI/CD.
+* **The application should NOT be very complex in terms of functionality** (but neither too simplistic). Focus will be on the things built around it: testing, monitoring, alerting, CI/CD.
 
 ## Useful docs
 * https://www.baeldung.com/rest-with-spring-series
