@@ -2,7 +2,7 @@
 
 ## Teams assignments
 
-* Fill in the ([teams assignment form](https://docs.google.com/spreadsheets/d/1ICpgSLfLecEJhuuieBaD7i1gFtrUp62JFol5BXfCvfM/edit?gid=0#gid=0)):
+* Fill in the [teams assignment form](https://docs.google.com/spreadsheets/d/1ICpgSLfLecEJhuuieBaD7i1gFtrUp62JFol5BXfCvfM/edit?usp=sharing):
   - If you're already on the list, please make sure all the data is accurate.
   - If you're not on the list, add yourself at the end of it by following the steps below:
     1. Organize in teams of 3 people. Choose a name for your team. Register it under the _Team name_ column.
@@ -10,7 +10,10 @@
     1. Together with the rest of the team, choose a project. You will be working on it for the whole semester, so choose wisely. The project name should be specified under the _Project_ column.
 * Throughout the semester, each team member owns and contributes to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed on under the _Contributions_ column
 * Choose one of the available time slots for the labs (same slot for the entire team). Specify it under the *Lab Group (Gr_1/Gr_2)* column.
-  - _TBD when class schedule is created_
+  - Gr_1, Tuesday, 8:00-10:00, L-309
+  - Gr_2, Tuesday, 10:00-12:00, L-309
+  - Gr_3, Wednesday, 8:00-10:00, L-303
+  - Gr_4, Wednesday, 10:00-12:00, L-303
 
 ## Project description
 
