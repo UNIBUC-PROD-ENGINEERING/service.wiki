@@ -10,10 +10,10 @@
     1. Together with the rest of the team, choose a project. You will be working on it for the whole semester, so choose wisely. The project name should be specified under the _Project_ column.
 * Throughout the semester, each team member owns and contributes to a distinct piece/feature of the project. By the end of the semester (final evaluation), you'll have to clearly specify what areas you contributed on under the _Contributions_ column
 * Choose one of the available time slots for the labs (same slot for the entire team). Specify it under the *Lab Group* column.
-  - Gr_1, Tuesday, 8:00-10:00, L-309
-  - Gr_2, Tuesday, 10:00-12:00, L-309
-  - Gr_3, Wednesday, 8:00-10:00, L-303
-  - Gr_4, Wednesday, 10:00-12:00, L-303
+  - Gr_3, Tuesday, 8:00-10:00, L-309
+  - Gr_4, Tuesday, 10:00-12:00, L-309
+  - Gr_1, Wednesday, 8:00-10:00, L-303
+  - Gr_2, Wednesday, 10:00-12:00, L-303
 
 ## Project description
 
