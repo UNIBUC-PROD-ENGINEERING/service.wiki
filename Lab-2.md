@@ -18,9 +18,9 @@ In oder to complete this lab, you need to have the following installed:
 ## Detailed introduction in the code example
 
 * We will go in detail over each piece in the code example
-    * How the `build.gradle` file is structured and what does it contain
-    * How are API endpoints managed using Spring Boot
-    * How the interaction with MongoDB happens, _i.e._ how you insert and extract data
+    * How the `build.gradle` file is structured and what it contains
+    * How API endpoints are managed using Spring Boot
+    * How the app interacts with MongoDB, _i.e._ how you insert and extract data
     * How we configure application properties like MongoDB endpoint
 
 * Build the code and run it in debug mode
