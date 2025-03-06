@@ -11,4 +11,4 @@
     * please demo at least four requests to your API (GET POST PUT DELETE). You can use any method / tool for sending requests, such as: [rest-client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) (VScode plugin already present in project's Codespaces), [Postman](https://learning.postman.com/docs/introduction/overview/) or [curl](https://www.baeldung.com/curl-rest)
   * individual contributions (pull requests, code reviews)
 
-Easiest way to demo requests is to have them stored within the project's repo, so they can be called from there. For example, if using `rest-client`, you can add your requests to the `requests.http` file at the project's root level.
+Easiest way to demo requests is to have them stored within the project's Github repo, then call them from there. For example, if using `rest-client`, you can add your requests to the `requests.http` file at the project's root level.
