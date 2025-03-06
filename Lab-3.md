@@ -7,13 +7,6 @@
   * the description of the chosen project functionality
   * the implemented functionality
     * correctness
-    * ability to run conforming to instructions
-    * please use a Collection API(Postman, Thunder Client etc) to present at least four requests (GET POST PUT DELETE).
+    * ability to run according to instructions
+    * please demo at least four requests to your API (GET POST PUT DELETE). You can use any method / tool for sending requests, such as: [rest-client](https://marketplace.visualstudio.com/items?itemName=humao.rest-client) (VScode plugin already present in project's Codespaces), [Postman](https://learning.postman.com/docs/introduction/overview/) or [curl](https://www.baeldung.com/curl-rest)
   * individual contributions (pull requests, code reviews)
-
-
-Note: Please check the "Greetings" example and create a similar Collection using [Thunder Client](https://www.freecodecamp.org/news/thunder-client-for-vscode/).
-
-
-<img width="473" alt="image" src="https://github.com/UNIBUC-PROD-ENGINEERING/service/assets/61597725/ad093ad3-1179-407a-87af-70911d34cfb0">
-
