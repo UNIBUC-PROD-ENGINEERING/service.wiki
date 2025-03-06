@@ -12,3 +12,5 @@
   * individual contributions (pull requests, code reviews)
 
 Easiest way to demo requests is to have them stored within the project's Github repo, then call them from there. For example, if using `rest-client`, you can add your requests to the `requests.http` file at the project's root level.
+
+![image](https://github.com/user-attachments/assets/52d0e730-e793-4c72-8e9a-2e517c32b1ec)
