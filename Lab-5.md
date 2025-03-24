@@ -4,11 +4,10 @@ In this lab, you'll extend the suite of tests in your project by adding integrat
 
 # Integration Testing in Spring Boot
 
-The integration tests need to start up a container to execute the test cases. 
+The integration tests need to start up a Docker container to execute the test cases. 
 
 Using TestContainers for running tests with MongoDB involves spinning up a separate container specifically for testing purposes. A tmp Mongo Container will be handled by Testcontainers:
 <img width="1727" alt="image" src="https://github.com/UNIBUC-PROD-ENGINEERING/service/assets/61597725/ca7f2588-82a3-4152-9ca2-19e2956e9acd">
-
 
 Additional setup is required for this:
 
@@ -26,14 +25,11 @@ public class GreetingsControllerIntegrationTest {
 
     // Declaring a Testcontainers MongoDB container.
     @Container
-    public static MongoDBContainer mongoDBContainer = new MongoDBContainer("mongo:5.0.2")
+    public static MongoDBContainer mongoDBContainer = new MongoDBContainer("mongo:6.0.20")
             // Exposing port 27017 from the MongoDB container.
             .withExposedPorts(27017)
-            // Setting environment variables for MongoDB initialization.
-            .withEnv("MONGO_INITDB_ROOT_USERNAME","root") // username
-            .withEnv("MONGO_INITDB_ROOT_PASSWORD", "example") // password
-            .withEnv("MONGO_INITDB_DATABASE", "testdb") // database name
-            .withCommand("--auth"); // enabling authentication
+            // enable sharding on MongoDB container
+            .withSharding();
 
     // Method executed once before all tests to start the MongoDB container.
     @BeforeAll
@@ -50,8 +46,8 @@ public class GreetingsControllerIntegrationTest {
     // Method to dynamically set MongoDB connection properties for the test environment.
     @DynamicPropertySource
     static void setProperties(DynamicPropertyRegistry registry) {
-        // Constructing MongoDB connection URL with username, password, and mapped port.
-        final String MONGO_URL = "mongodb://root:example@localhost:";
+        // Constructing MongoDB connection URL with localhost and mapped port.
+        final String MONGO_URL = "mongodb://localhost:";
         final String PORT = String.valueOf(mongoDBContainer.getMappedPort(27017));
 
         // Adding MongoDB connection URL property to the registry.
@@ -113,7 +109,8 @@ Cucumber is a very powerful testing framework, which enables developers to write
 
 * Set-up framework dependencies in build.gradle file
 ```gradle
-runtimeOnly "org.junit.vintage:junit-vintage-engine:5.8.2"
+runtimeOnly "org.junit.vintage:junit-vintage-engine:5.11.4"
+testImplementation 'io.cucumber:cucumber-core:6.8.0'
 testImplementation 'io.cucumber:cucumber-java:6.8.0'
 testImplementation 'io.cucumber:cucumber-junit:6.8.0'
 testImplementation 'io.cucumber:cucumber-spring:6.8.0'
