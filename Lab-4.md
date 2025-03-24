@@ -12,7 +12,7 @@ Open the _build.gradle_ file and configure it for JUnit.
 * Make sure you have the following section
 
 
-```    
+```gradle
 
     test {
        useJUnitPlatform()
@@ -22,7 +22,7 @@ Open the _build.gradle_ file and configure it for JUnit.
 
 * To the **dependencies** section, add
 
-```
+```gradle
 
     testImplementation 'org.junit.jupiter:junit-jupiter-api:5.3.1'
 
