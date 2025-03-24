@@ -101,7 +101,7 @@ docker push <username>/hello-img:$IMAGE_VERSION
 - Scan organization and check the new automated job created and its status. Because you did not specified any user(anonymous access) you might see that the request quota towards Github is not enough. In order to fix this create new secret credentials in Jenkins named `github_token`. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one. Use the credentials in the just created Github Organization.
 - If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`
 - Similar, if you have multiple branches on your repository, you can use a regex on the `branches` field.
-- Add a new stage in Jenkinsfile to publish the artifact to doker hub. E.g. for tagging the image:
+- Add a new stage in Jenkinsfile to publish the artifact to Dockerhub. E.g. for tagging the image:
 ```groovy
 stage('Tag image') {
       steps {
