@@ -12,7 +12,7 @@ Using TestContainers for running tests with MongoDB involves spinning up a separ
 
 Additional setup is required for this:
 
-```
+```java
 // integration between two components: `GreetingsService` and `GreetingsController` (the requests are made using mockMvc)
 // Annotation to specify that this class contains integration tests for Spring Boot application.
 @SpringBootTest
@@ -102,7 +102,7 @@ public class GreetingsControllerIntegrationTest {
 Cucumber is a very powerful testing framework, which enables developers to write high-level use cases in plain text that can be verified by non-technical stakeholders, and turn them into executable tests, written in a language called Gherkin.
 
 * Set-up framework dependencies in build.gradle file
-```
+```gradle
 runtimeOnly "org.junit.vintage:junit-vintage-engine:5.8.2"
 testImplementation 'io.cucumber:cucumber-java:6.8.0'
 testImplementation 'io.cucumber:cucumber-junit:6.8.0'
@@ -111,7 +111,7 @@ testImplementation 'io.cucumber:cucumber-spring:6.8.0'
 * Configuration
 
 Write a Scenario using Gherkin steps in file with .feature extension located in src/test/resources (eg. helloWorld.feature):
-```
+```cucumber
 Feature: greeting is displayed on hello-world
   Scenario: client makes call to GET /hello-world
     When the client calls /hello-world
@@ -121,7 +121,7 @@ Feature: greeting is displayed on hello-world
 
 Tell Cucumber where the scenario is placed:
 
-```
+```java
 @RunWith(Cucumber.class)
 @CucumberOptions(features = "src/test/resources")
 public class HelloWorldE2E {
@@ -129,7 +129,7 @@ public class HelloWorldE2E {
 ```
 
 Write Step Definitions for the scenario:
-```
+```java
 @CucumberContextConfiguration
 @SpringBootTest()
 public class HelloWorldSteps {
