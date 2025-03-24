@@ -97,6 +97,16 @@ public class GreetingsControllerIntegrationTest {
 
 ```
 
+## Run Tests
+
+To run integration tests from the terminal, run
+
+```shell
+./gradlew testIT
+```
+
+This will run all tests annotated with `@Tag("IntegrationTest")`. See definition of the task `testIT` in `build.gradle`.
+
 # Cucumber Spring Integration
 
 Cucumber is a very powerful testing framework, which enables developers to write high-level use cases in plain text that can be verified by non-technical stakeholders, and turn them into executable tests, written in a language called Gherkin.
