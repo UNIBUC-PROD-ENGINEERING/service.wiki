@@ -19,7 +19,7 @@ After starting the Jenkins container, there is a first time setup required in or
 - Under the `PORTS` tab, access the Jenkins UI page mapped to port `8082`
 - Wait for an admin password prompt to show up on the web page
 - Copy the Jenkins admin password by running in the Codespace terminal:
-```
+```bash
 docker exec service-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 - Select `Install suggested plugins`. This list of suggested plugins includes all necessary plugins for further advancing in this lab
@@ -102,7 +102,7 @@ docker push <username>/hello-img:$IMAGE_VERSION
 - If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`
 - Similar, if you have multiple branches on your repository, you can use a regex on the `branches` field.
 - Add a new stage in Jenkinsfile to publish the artifact to doker hub. E.g. for tagging the image:
-```
+```groovy
 stage('Tag image') {
       steps {
         script {
