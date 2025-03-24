@@ -57,8 +57,8 @@ After this you can run the pipeline.
 ### 3. Run the integration tests
 - Add a new stage in Jenkinsfile that executes `./gradlew testIT`.
 - Because the containers start in Jenkins `localhost` has to be replaced with `host.docker.internal` in all configs, at least in: 
-1. src/main/resources/application.properties
-2. end to end test class
+1. `src/main/resources/application.properties`
+2. IT test class
 
 You can read more about `host.docker.internal` [here](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host).
 
