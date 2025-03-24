@@ -92,7 +92,7 @@ Explore:
 
 1. Inspect the following [changes](https://github.com/UNIBUC-PROD-ENGINEERING/service/pull/151/files) applied to the original hello world Spring boot app:
 - expose metrics in the OpenMetrics format from within the application by setting in `application.properties`
-  ```
+  ```properties
   management.endpoint.prometheus.enabled=true
   management.endpoints.web.exposure.include=info,health,prometheus
   ```
@@ -110,7 +110,7 @@ option B (preferred)
 3. Rebuild and run your application with the above changes
 
 4. Inspect the following application endpoint [http://localhost:8080/actuator/prometheus](http://localhost:8080/actuator/prometheus). It should display metrics in the OpenMetrics exposition format, resembling
-   ```
+   ```properties
    tomcat_sessions_active_max_sessions 0.0
    # HELP tomcat_sessions_expired_sessions_total  
    # TYPE tomcat_sessions_expired_sessions_total counter
