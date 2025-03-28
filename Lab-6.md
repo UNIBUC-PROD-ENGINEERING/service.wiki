@@ -98,6 +98,7 @@ docker login docker.io -u <username> -p <password>
 docker push <username>/hello-img:$IMAGE_VERSION
 ```
 - Run the Jenkins job again. It should finish with `Success`.
+- You can go on the following URL https://hub.docker.com/repositories/<username> to see the built and uploaded image
 
 #### 4. Use a Jenkinsfile to do the steps above
 - Add new Jenkins Global credentials for Docker hub, with id `docker_password`
