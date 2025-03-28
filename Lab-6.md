@@ -27,15 +27,22 @@ docker exec service-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
 
 Congratulations! Now you have your own Jenkins server.
 
-#### 0. Gradle setup
-There is one more step required in order to advance this lab: install Gradle on the Jenkins container.
+#### 0. Gradle & JDK setup
+There are two more step required in order to advance this lab: First, install Gradle on the Jenkins container.
 - Go to `Manage Jenkins` -> `Tools` -> `Add Gradle`
-- Select version `7.6.4`. Give a suggesting name for the install, such as `gradle-7`.
-> IMPORTANT: Gradle `8.x` is not compatible with the initial Spring Boot application. Choose alternative versions only if you are confident in your ability to utilize them effectively for your team's project.
+- Select version `Gradle 8.13` (last stable). Give a suggesting name for the install, such as `gradle-8`.
 
 > IMPORTANT: Leave the `Install automatically` button checked. Jenkins will later install Gradle when you first run your Jenkins job.
 - Select `Save` at the button of the page
 
+Now, install JDK21:
+- Go to `Manage Jenkins` -> `Tools` -> `JDK installations` -> `Add JDK`
+- Give a suggesting name for the install, such as `jdk21`.
+- Check `Install automatically` -> `Add installer` -> `Extract *.zip/.*tar.gz`.
+- For download url use `https://cdn.azul.com/zulu/bin/zulu21.40.17-ca-jdk21.0.6-linux_x64.tar.gz`.
+- And `Subdirectory of extracted archive` is `zulu21.40.17-ca-jdk21.0.6-linux_x64`
+
+- Select `Save` at the button of the page
 
 #### 1. Add a job that will build the image
 - Go to `Dashboard`. Select `New item` and add a new folder.
