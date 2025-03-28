@@ -40,7 +40,7 @@ Now, install JDK21:
 - Go to `Manage Jenkins` -> `Tools` -> `JDK installations` -> `Add JDK`
 - Give a suggesting name for the install, such as `jdk21`.
 - Check `Install automatically` -> `Add installer` -> `Extract *.zip/.*tar.gz`.
-- For download url use `https://cdn.azul.com/zulu/bin/zulu21.40.17-ca-jdk21.0.6-linux_x64.tar.gz`.
+- For download URL use `https://cdn.azul.com/zulu/bin/zulu21.40.17-ca-jdk21.0.6-linux_x64.tar.gz`.
 - And `Subdirectory of extracted archive` is `zulu21.40.17-ca-jdk21.0.6-linux_x64`
 
 - Select `Save` at the button of the page
@@ -48,8 +48,8 @@ Now, install JDK21:
 #### 1. Add a job that will build the image
 - Go to `Dashboard`. Select `New item` and add a new folder.
 - In the new folder hit `New item` again and add a `Freestyle project`.
-- Go to Source Code Management -> Select `Git` -> `Repositories` -> `Repository URL` and add the git URL for your hello service.
-- Configure the new job to build git `jenkins` branch. -> Branches to build -> replace `*/master` with jenkins
+- Go to `Source Code Management` -> Select `Git` -> `Repositories` -> `Repository URL` and add the git URL for your hello service.
+- Configure the new job to build git `jenkins` branch. -> `Branches to build` -> replace `*/master` with `jenkins`
 Configure the new job to invoke gradle. Go to `Build Steps` -> Add build step -> Invoke Gradle script -> Invoke Gradle -> choose the Gradle version you've setup in the previous step -> Tasks and add `clean build`
 - Save the configuration
 - Run the job by pressing `Build Now`
