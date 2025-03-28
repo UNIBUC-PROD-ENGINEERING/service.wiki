@@ -5,7 +5,7 @@ For this lab create a new branch named `jenkins` and push it to remote. All chan
 ## CI with Jenkins
 
 ### Install Jenkins
-A brand new Jenkins install has already been provided for you in the `docker-compose.yml` file. The Jenkins container can be started using `start.sh`.
+A brand new Jenkins install has already been provided for you in the `docker-compose.yml` file. The Jenkins container can be started using `./start.sh` or `bash start.sh` command.
 >IMPORTANT: Keep in mind that in order to run the `start.sh`, you need to have a local Docker image for `hello` service, which can be done by running `make build`.
 
 <!-- - [Install Jenkins](https://www.jenkins.io/doc/pipeline/tour/getting-started/) by following the steps from the link provided
@@ -15,9 +15,9 @@ A brand new Jenkins install has already been provided for you in the `docker-com
 
 #### First time setup of Jenkins
 After starting the Jenkins container, there is a first time setup required in order to activate the Jenkins server.
-- Under the `PORTS` tab, access the Jenkins UI page mapped to port `8082`
-- Wait for an admin password prompt to show up on the web page
-- Copy the Jenkins admin password by running in the Codespace terminal:
+- Inside Codespaces under the `PORTS` tab, access the Jenkins UI page mapped to port `8082`
+- Open in browser and wait for an admin password prompt to show up on the web page
+- Copy the Jenkins admin password by running in the Codespaces terminal:
 ```bash
 docker exec service-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
 ```
@@ -48,9 +48,9 @@ Now, install JDK21:
 #### 1. Add a job that will build the image
 - Go to `Dashboard`. Select `New item` and add a new folder.
 - In the new folder hit `New item` again and add a `Freestyle project`.
-- Go to `Git` -> `Repositories` -> `Repository URL` and add the git URL for your `hello` service.
-- Configure the new job to build git `jenkins` branch.
-- Configure the new job to invoke gradle. `Add build step` -> `Invoke Gradle` script -> add `clean build` under `Tasks`. Don't forget to choose the Gradle version you've setup in the previous step.
+- Go to Source Code Management -> Select `Git` -> `Repositories` -> `Repository URL` and add the git URL for your hello service.
+- Configure the new job to build git `jenkins` branch. -> Branches to build -> replace `*/master` with jenkins
+Configure the new job to invoke gradle. Go to `Build Steps` -> Add build step -> Invoke Gradle script -> Invoke Gradle -> choose the Gradle version you've setup in the previous step -> Tasks and add `clean build`
 - Save the configuration
 - Run the job by pressing `Build Now`
 - The build should run for a few minutes (it was also installing Gradle in the background) and finish with `Success`.
