@@ -109,6 +109,7 @@ docker push <username>/hello-img:$IMAGE_VERSION
     }
 ```
 Don't forget to push the changes.
+
 Configure `Organization Folder`
 - Inside Jenkins `New item` and add an [Organization Folder](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your Github Organization
 - Inside `Organization Folder` under `Projects` -> select `Github Organization` -> add `API endpoint` and `owner`. 
