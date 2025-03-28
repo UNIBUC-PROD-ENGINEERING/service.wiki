@@ -118,8 +118,7 @@ Configure `Organization Folder`
 Scan `Organization Folder`
 - Scan organization and check the new automated job created and its status.
    * Because you did not specified any user(anonymous access) you might see that the request quota towards Github is not enough(e.g. _Current quota for Github API usage has 41 remaining (1 over budget). Next quota of 60 in 41 min_).
-   * In order to fix this create new secret credentials in Jenkins named `github_token`. 
-   * See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one. Use the credentials in the just created Github Organization.
+   * In order to fix this create new secret credentials in Jenkins named `github_token`. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one. Use the credentials in the just created Github Organization.
 - If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`.
 - Under `Behaviours add Filter by name (with regular expression)` found in section inside the repository(to get only a specific branch). Use `jenkins` as value.
 
