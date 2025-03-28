@@ -84,7 +84,7 @@ docker build -t hello-img:$IMAGE_VERSION -f /Dockerfile .
 - Got to [docker hub](https://hub.docker.com) and create a free account
 - Change the last docker command from 
 ```bash
-docker build -t hello-img:$IMAGE_VERSION .
+docker build -t hello-img:$IMAGE_VERSION -f /Dockerfile .
 ```
 to
 ```bash
