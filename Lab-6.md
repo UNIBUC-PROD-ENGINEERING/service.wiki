@@ -109,12 +109,17 @@ docker push <username>/hello-img:$IMAGE_VERSION
     }
 ```
 Don't forget to push the changes.
+Configure `Organization Folder`
 - Inside Jenkins `New item` and add an [Organization Folder](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your Github Organization
 - Inside `Organization Folder` under `Projects` -> select `Github Organization` -> add `API endpoint` and `owner`. 
 - Inside `Project Recognizers` -> `Script Path` use `infrastructure/Jenkinsfile` and save the config.
+
+Scan `Organization Folder`
 - Scan organization and check the new automated job created and its status. Because you did not specified any user(anonymous access) you might see that the request quota towards Github is not enough. In order to fix this create new secret credentials in Jenkins named `github_token`. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one. Use the credentials in the just created Github Organization.
 - If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`.
 - Under `Behaviours add Filter by name (with regular expression)` found in section inside the repository(to get only a specific branch). Use `jenkins` as value.
+
+Build and push images
 - Add a new stage in Jenkinsfile to publish the artifact to Dockerhub. E.g. for tagging the image:
 ```groovy
 stage('Tag image') {
