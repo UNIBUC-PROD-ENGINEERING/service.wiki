@@ -46,11 +46,11 @@ Now, install JDK21:
 - Select `Save` at the button of the page
 
 #### 1. Add a job that will build the image
-- Go to `Dashboard`. Select `New item` and add a new folder.
-- In the new folder hit `New item` again and add a `Freestyle project`.
-- Go to `Source Code Management` -> Select `Git` -> `Repositories` -> `Repository URL` and add the git URL for your hello service.
-- Configure the new job to build git `jenkins` branch. -> `Branches to build` -> replace `*/master` with `jenkins`
-Configure the new job to invoke gradle. Go to `Build Steps` -> Add build step -> Invoke Gradle script -> Invoke Gradle -> choose the Gradle version you've setup in the previous step -> Tasks and add `clean build`
+- Go to `Dashboard`. Select `New item` and select `Folder` and give it a name `Ok`. Save the default folder settings.
+- Inside created folder hit `New item` again and select `Freestyle project`, give it a name and press `Ok`.
+- Inside `Freestyle Project` -> Go to `Source Code Management` -> Select `Git` -> `Repositories` -> `Repository URL` and add the git URL for your hello service.
+- Configure the new job to build git `jenkins` branch -> `Branches to build` -> replace `*/master` with `jenkins`
+- Configure the new job to invoke gradle -> Go to `Build Steps` -> Add build step -> Invoke Gradle script -> Invoke Gradle -> choose the Gradle version you've setup in the previous step -> Tasks and add `clean build`
 - Save the configuration
 - Run the job by pressing `Build Now`
 - The build should run for a few minutes (it was also installing Gradle in the background) and finish with `Success`.
