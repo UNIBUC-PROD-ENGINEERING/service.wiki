@@ -1,5 +1,6 @@
 ## Overview
 In this lab you will work on installing Jenkins on our local machines and running a job that will build a new image every time. The job will also be configured for pushing the image to a public repository.
+For this lab create a new branch named `jenkins` and push it to remote. All changes should be done to this branch.
 
 ## CI with Jenkins
 
@@ -48,7 +49,7 @@ Now, install JDK21:
 - Go to `Dashboard`. Select `New item` and add a new folder.
 - In the new folder hit `New item` again and add a `Freestyle project`.
 - Go to `Git` -> `Repositories` -> `Repository URL` and add the git URL for your `hello` service.
-- Configure the new job to build git `main` branch.
+- Configure the new job to build git `jenkins` branch.
 - Configure the new job to invoke gradle. `Add build step` -> `Invoke Gradle` script -> add `clean build` under `Tasks`. Don't forget to choose the Gradle version you've setup in the previous step.
 - Save the configuration
 - Run the job by pressing `Build Now`
