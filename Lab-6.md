@@ -107,6 +107,7 @@ docker push <username>/hello-img:$IMAGE_VERSION
         jdk 'jdk21' // This name must match the JDK installation name used in Jenkins Global Tool Configuration
     }
 ```
+Don't forget to push the changes.
 - Add an [Organization Folder](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your Github Organization
 - Add the organization name under Projects -> Github Organization -> owner. At Project Recognizers -> Script Path use `infrastructure/Jenkinsfile` and save the config.
 - Scan organization and check the new automated job created and its status. Because you did not specified any user(anonymous access) you might see that the request quota towards Github is not enough. In order to fix this create new secret credentials in Jenkins named `github_token`. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one. Use the credentials in the just created Github Organization.
