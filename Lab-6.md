@@ -23,8 +23,8 @@ docker exec service-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword
 ```
 - Select `Install suggested plugins`. This list of suggested plugins includes all necessary plugins for further advancing in this lab
 - Wait for all the plugins to finish installing on the Jenkins container
-- Skip the `Create First Admin User` prompt OR create a new Admin user with a new password. If `SKIP` option is selected, you can reuse the admin password provided in the `/var/jenkins_home/secrets/initialAdminPassword` file.
-- Select `Save and Finish`
+- Skip the `Create First Admin User` prompt by pressing `Skip and continue as admin`. If `SKIP` option is selected, you can reuse the admin password provided in the `/var/jenkins_home/secrets/initialAdminPassword` file.
+- Leave the `Instance Configuration` -> `Jenkins URL` as it is and select `Save and Finish`
 
 Congratulations! Now you have your own Jenkins server.
 
