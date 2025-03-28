@@ -62,7 +62,7 @@ First, let's create a new tag with the current code.
 - Create a new git tag: `git tag 1.0.0`
 - Push this newly created tag to upstream: `git push --tags`
 
-Now, you should see the `1.0.0` under the `main` branch button -> `Tags` in your main repository.
+Now, you should see the `1.0.0` under `Tags` in your main repository.
 
 Now, let's configure Jenkins to tag the `hello` service Docker image with the correct Docker tag.
 
