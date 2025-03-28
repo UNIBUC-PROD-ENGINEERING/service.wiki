@@ -112,12 +112,12 @@ Don't forget to push the changes.
 
 Configure `Organization Folder`
 - Inside Jenkins `New item` and add an [Organization Folder](https://www.jenkins.io/doc/book/pipeline-as-code/#organization-folders) for your Github Organization
-- Inside `Organization Folder` under `Projects` -> select `Github Organization` -> add `API endpoint` and `owner`. 
+- Inside `Organization Folder` under `Projects` -> select `Github Organization` -> add `owner`. 
 - Inside `Project Recognizers` -> `Script Path` use `infrastructure/Jenkinsfile` and save the config.
 
 Scan `Organization Folder`
 - Scan organization and check the new automated job created and its status.
-   * Because you did not specified any user(anonymous access) you might see that the request quota towards Github is not enough.
+   * Because you did not specified any user(anonymous access) you might see that the request quota towards Github is not enough(e.g. _Current quota for Github API usage has 41 remaining (1 over budget). Next quota of 60 in 41 min_).
    * In order to fix this create new secret credentials in Jenkins named `github_token`. 
    * See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one. Use the credentials in the just created Github Organization.
 - If the Organization Scan Logs show multiple repositories being scanned, use the `Include` regex on organization configuration to use only the `service` repo. E.g. `.*service`.
