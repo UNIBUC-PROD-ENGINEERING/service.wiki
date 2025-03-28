@@ -4,9 +4,7 @@ In this lab you will work on installing Jenkins on our local machines and runnin
 ## CI with Jenkins
 
 ### Install Jenkins
-A brand new Jenkins install has already been provided for you in the `docker-compose.yml` file. It is present in the main branch of the service repository as of commit `06c56b4`. Please sync your git fork if you do not have the related changes present in your repository.
-
-The Jenkins container can be started using `start.sh`.
+A brand new Jenkins install has already been provided for you in the `docker-compose.yml` file. The Jenkins container can be started using `start.sh`.
 >IMPORTANT: Keep in mind that in order to run the `start.sh`, you need to have a local Docker image for `hello` service, which can be done by running `make build`.
 
 <!-- - [Install Jenkins](https://www.jenkins.io/doc/pipeline/tour/getting-started/) by following the steps from the link provided
