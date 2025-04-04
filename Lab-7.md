@@ -26,6 +26,15 @@ sh "git tag ${env.IMAGE_TAG}"
 sh "git push https://$GITHUB_TOKEN@github.com/<username>/service.git ${env.IMAGE_TAG}"
 ```
 
+### CONFIG
+- In `docker-compose.yml` go to `jenkins` service and add after `user: 0:0` the snippet:
+```yaml
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+```
+This is needed for step 3 but because a container restart is needed it's better to do it here.
+Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
+
 ### 2. Run the application
 
 First, we need to change `docker-compose.yml` to fetch the `hello-img` from docker hub.
@@ -44,15 +53,8 @@ After this you can run the pipeline. You should observe that the 2 containers (a
 
 ### 3. Run the integration tests
  
-- In `docker-compose.yml` go to `jenkins` service and add after `user: 0:0` the snippet:
-```yaml
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-```
-This is needed for step 3 but added here in order to restart the container only once.
-Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
 - Add a new stage in Jenkinsfile that executes `./gradlew testIT`.
-- Because the containers start in Jenkins `localhost` has to be replaced with `host.docker.internal` in all configs, at least in: 
+- Because the containers start in Jenkins `localhost` is not recognized and has to be replaced with `host.docker.internal` in all configs, at least in: 
 1. `src/main/resources/application.properties`
 2. IT test class
 
