@@ -40,7 +40,7 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 docker ps           #get container id
 docker kill <id>    #kill the container
 ```
-After this you can run the pipeline.
+After this you can run the pipeline. You should observe that the 2 containers (application and database) are recreated and you can access the hello-world endpoint (or other endpoints defined by yourself)
 
 ### 3. Run the integration tests
  
