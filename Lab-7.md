@@ -10,7 +10,7 @@ In order to provide continuous delivery of new software, we need to add the tag 
         GITHUB_TOKEN = credentials("github_token")
     }
 ```
-- Change the existing commands tag use `git tag` and add a `| sort --version-sort | tail -1`. This way the command will fetch only the latest tag. Also, change the definitions to environment variables. E.g.
+- Change the existing `git tag` commands - add a `| sort --version-sort | tail -1`. This way the command will fetch only the latest tag. Also, change the definitions to environment variables. E.g.
 ```bash
 script {
    sh([script: 'git fetch --tag', returnStdout: true]).trim()
@@ -27,18 +27,6 @@ sh "git push https://$GITHUB_TOKEN@github.com/<username>/service.git ${env.IMAGE
 ```
 
 ### 2. Run the application
-For this part we'll need docker compose in Jenkins. In `docker-compose.yml` go to `jenkins` service -> volumes and add 
-```yaml
-- /usr/libexec/docker/cli-plugins/docker-compose:/usr/libexec/docker/cli-plugins/docker-compose
-```
-This will allow Jenkins to use the docker compose from CodeSpace. 
-- In `docker-compose.yml` go to `jenkins` service and add after `user: 0:0` the snippet:
-```yaml
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-```
-This is needed for step 3 but added here in order to restart the container only once.
-Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
 
 First, we need to change `docker-compose.yml` to fetch the `hello-img` from docker hub.
 - Add the artifact repository tag `<your_username>` to the `hello-img` and also the `${IMAGE_TAG}` version like this
@@ -55,6 +43,14 @@ docker kill <id>    #kill the container
 After this you can run the pipeline.
 
 ### 3. Run the integration tests
+ 
+- In `docker-compose.yml` go to `jenkins` service and add after `user: 0:0` the snippet:
+```yaml
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+```
+This is needed for step 3 but added here in order to restart the container only once.
+Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
 - Add a new stage in Jenkinsfile that executes `./gradlew testIT`.
 - Because the containers start in Jenkins `localhost` has to be replaced with `host.docker.internal` in all configs, at least in: 
 1. `src/main/resources/application.properties`
