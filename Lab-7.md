@@ -101,7 +101,7 @@ Note: There are some templating scripts for this in order to avoid editing the m
     ```  
     This is necessary in order to have access to your service from localhost. Get the returned url and use it to call your application:
     ```bash
-    curl <url>//hello-world
+    curl <url>/hello-world
     ```
 
 6. Run `kubectl get services` and look at the differences between the two services you created (mongo and hello in our example).
