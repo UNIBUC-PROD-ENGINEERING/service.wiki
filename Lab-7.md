@@ -65,10 +65,11 @@ You should observe that the 2 containers (application and database) are recreate
 ### 3. Run the integration tests
  
 - Add a new stage in Jenkinsfile that executes `./gradlew testIT`.
-- Because the containers start in Jenkins `localhost` is not recognized and has to be replaced with `host.docker.internal` in all configs, at least in: 
-1. `src/main/resources/application.properties`
-2. IT test class
-3. Re-run the Jenkins pipeline
+- Because the containers start in Jenkins `localhost` is not recognized and has to be replaced with `host.docker.internal` in all configs, at least in the following places: 
+  - `src/main/resources/application.properties`
+  - IT test class
+
+- Re-run the Jenkins pipeline
 
 By this point you should have the following:
 - Build & Test
