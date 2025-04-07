@@ -17,28 +17,7 @@ In order to provide continuous delivery of new software, we need to add the tag 
     }
 ```
 
-OBS: you can use the following documentation https://www.jenkins.io/doc/book/pipeline/syntax/ for working with environment credentials
-
-```
-The environment block has a helper method credentials() defined which can be used to access pre-defined Credentials by their identifier in the Jenkins environment.
---
-
-pipeline {
-    agent any
-    stages {
-        stage('Example Username/Password') {
-            environment {
-                SERVICE_CREDS = credentials('my-predefined-username-password')
-            }
-            steps {
-                sh 'echo "Service user is $SERVICE_CREDS_USR"'
-                sh 'echo "Service password is $SERVICE_CREDS_PSW"'
-                sh 'curl -u $SERVICE_CREDS https://myservice.example.com'
-            }
-        }
-    }
-}
-```
+OBS: you can use the following documentation https://www.jenkins.io/doc/book/pipeline/syntax/ for working with environment `credentials()` function to extract the `USERNAME` and `PASSWORD` and go to `Example 7. Username and Password Credentials`
 
 - Change the existing `git tag` commands - add a `| sort --version-sort | tail -1`. This way the command will fetch only the latest tag. Also, change the definitions to environment variables. E.g.
 ```bash
