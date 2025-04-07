@@ -70,6 +70,12 @@ You should observe that the 2 containers (application and database) are recreate
 2. IT test class
 3. Re-run the Jenkins pipeline
 
+By this point you should have the following:
+- Build & Test
+- New version created and pushed inside DockerHub
+- Two new containers for Application and Database started locally
+- Integration tests executed inside Jenkins pipeline
+
 You can read more about `host.docker.internal` [here](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host).
 
 ### [BONUS] Use Kubernetes for deployment:
