@@ -9,7 +9,7 @@ Lastly as an extra mile we will perform a series of steps for deploying our appl
 ### 1. Adding a tag to the git repository
 In order to provide continuous delivery of new software, we need to add the tag with the new release version that the Jenkins build creates for new code to the git repository. This way, we will ensure that next time a new version of the image will be created.
 - [Do this only if it was not done in the last lab.] Add a new secret in Jenkins named `github_token`. It will be used to push to your git repository. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one.
-- Add a new environment variable in Jenkinsfile called `GITHUB_TOKEN` that reads from the previous created secret:
+- Add a new environment variable in Jenkinsfile your previously created file called `GITHUB_TOKEN` that reads from the previous created secret:
 ```bash
  environment {
         DOCKER_PASSWORD = credentials("docker_password")
@@ -17,7 +17,7 @@ In order to provide continuous delivery of new software, we need to add the tag 
     }
 ```
 
-OBS: you can use the following documentation https://www.jenkins.io/doc/book/pipeline/syntax/ for working with environment `credentials()` function to extract the `USERNAME` and `PASSWORD` and go to `Example 7. Username and Password Credentials`
+OBS: you can use the following documentation https://www.jenkins.io/doc/book/pipeline/syntax/ for working with environment `credentials()` function to extract the `USERNAME` and `PASSWORD` and go to `Example 7. Username and Password Credentials` paragraph
 
 - Change the existing `git tag` commands - add a `| sort --version-sort | tail -1`. This way the command will fetch only the latest tag. Also, change the definitions to environment variables. E.g.
 ```bash
@@ -42,12 +42,12 @@ sh "git push https://$GITHUB_TOKEN@github.com/${DOCKER_PASSWORD_USR}/service.git
       - "host.docker.internal:host-gateway"
 ```
 This is needed for step 3 but because a container restart is needed it's better to do it here.
-Then run again `./start.sh` - you'll see that jenkins container will be recreated with the new settings.
+Then run again `./start.sh` - you'll see that `jenkins` container will be recreated with the new settings.
 
 ### 2. Run the application
 
 First, we need to change `docker-compose.yml` to fetch the `hello-img` from docker hub.
-- Add the artifact repository tag `<your_username>` to the `hello-img` and also the `${IMAGE_TAG}` version like this
+- Add the artifact repository tag `<your_username>` to the `hello-img` and also the `${IMAGE_TAG}` version like this:
 ```yaml
 image: alinaeftn/hello-img:${IMAGE_TAG}
 ```
@@ -58,7 +58,9 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 docker ps           #get container id
 docker kill <id>    #kill the container
 ```
-After this you can run the Jenkins pipeline. You should observe that the 2 containers (application and database) are recreated and you can access the hello-world endpoint (or other endpoints defined by yourself)
+After this you can run the Jenkins pipeline from inside your `Organization Folder` -> service -> `jenkins` -> Build. 
+
+You should observe that the 2 containers (application and database) are recreated and you can access the hello-world endpoint (or other endpoints defined by yourself)
 
 ### 3. Run the integration tests
  
@@ -66,7 +68,8 @@ After this you can run the Jenkins pipeline. You should observe that the 2 conta
 - Because the containers start in Jenkins `localhost` is not recognized and has to be replaced with `host.docker.internal` in all configs, at least in: 
 1. `src/main/resources/application.properties`
 2. IT test class
-3. Re-reun the Jenkins pipeline
+3. Re-run the Jenkins pipeline
+
 You can read more about `host.docker.internal` [here](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host).
 
 ### [BONUS] Use Kubernetes for deployment:
