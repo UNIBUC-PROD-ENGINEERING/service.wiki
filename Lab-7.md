@@ -1,3 +1,9 @@
+## Overview
+In this lab you will work on previously installed and configured Jenkins instance. 
+We will use environment credentials for masking sensitive data such as user and password and push new images with different tags in Docker Hub.
+Finally we will fetch an image version from Docker Hub and deploy our application from a Jenkins pipeline.
+Lastly as an extra mile we will perform a series of steps for deploying our application in a K8s cluster.
+
 ## Continuous Delivery
 
 ### 1. Adding a tag to the git repository
