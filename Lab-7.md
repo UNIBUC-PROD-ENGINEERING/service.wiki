@@ -141,13 +141,17 @@ Note: There are some templating scripts for this in order to avoid editing the m
     ```bash
     kubectl get deployments
     ```
-- Delete existing objects:  
+- Delete existing objects for both `hello` and `mongo`:  
     ```bash
     kubectl delete deploy <DEPLOYMENT_NAME>
     ```  
     ```bash
     kubectl delete service <SERVICE_NAME>
     ```
+- Stop minikube
+   ```bash
+   minikube stop
+   ```
 
 
 ### Helpful links
