@@ -72,9 +72,10 @@ You should observe that the 2 containers (application and database) are recreate
 - Re-run the Jenkins pipeline
 
 By this point you should have the following:
-- Build & Test
-- New version created and pushed inside DockerHub
-- Two new containers for Application and Database started locally
+- Build & Test stage
+- Another stage which creates new versions for `App` and pushes inside DockerHub
+- One container with `App` started locally which use latest image for `App` from DockerHub for deployment
+- One container for Database started locally
 - Integration tests executed inside Jenkins pipeline
 
 You can read more about `host.docker.internal` [here](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host).
