@@ -16,6 +16,30 @@ In order to provide continuous delivery of new software, we need to add the tag 
         GITHUB_TOKEN = credentials("github_token")
     }
 ```
+
+OBS: you can use the following documentation https://www.jenkins.io/doc/book/pipeline/syntax/ for working with environment credentials
+
+```
+The environment block has a helper method credentials() defined which can be used to access pre-defined Credentials by their identifier in the Jenkins environment.
+--
+
+pipeline {
+    agent any
+    stages {
+        stage('Example Username/Password') {
+            environment {
+                SERVICE_CREDS = credentials('my-predefined-username-password')
+            }
+            steps {
+                sh 'echo "Service user is $SERVICE_CREDS_USR"'
+                sh 'echo "Service password is $SERVICE_CREDS_PSW"'
+                sh 'curl -u $SERVICE_CREDS https://myservice.example.com'
+            }
+        }
+    }
+}
+```
+
 - Change the existing `git tag` commands - add a `| sort --version-sort | tail -1`. This way the command will fetch only the latest tag. Also, change the definitions to environment variables. E.g.
 ```bash
 script {
@@ -29,7 +53,7 @@ script {
 - Add the following two commands in Jenkinsfile under the steps from the stage that pushes the artifact to docker hub:
 ```bash
 sh "git tag ${env.IMAGE_TAG}"
-sh "git push https://$GITHUB_TOKEN@github.com/<username>/service.git ${env.IMAGE_TAG}"
+sh "git push https://$GITHUB_TOKEN@github.com/${DOCKER_PASSWORD_USR}/service.git ${env.IMAGE_TAG}"
 ```
 
 ### CONFIG
@@ -55,7 +79,7 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 docker ps           #get container id
 docker kill <id>    #kill the container
 ```
-After this you can run the pipeline. You should observe that the 2 containers (application and database) are recreated and you can access the hello-world endpoint (or other endpoints defined by yourself)
+After this you can run the Jenkins pipeline. You should observe that the 2 containers (application and database) are recreated and you can access the hello-world endpoint (or other endpoints defined by yourself)
 
 ### 3. Run the integration tests
  
@@ -63,7 +87,7 @@ After this you can run the pipeline. You should observe that the 2 containers (a
 - Because the containers start in Jenkins `localhost` is not recognized and has to be replaced with `host.docker.internal` in all configs, at least in: 
 1. `src/main/resources/application.properties`
 2. IT test class
-
+3. Re-reun the Jenkins pipeline
 You can read more about `host.docker.internal` [here](https://docs.docker.com/desktop/networking/#i-want-to-connect-from-a-container-to-a-service-on-the-host).
 
 ### [BONUS] Use Kubernetes for deployment:
