@@ -15,6 +15,7 @@ The purpose of this lab is to:
 - Stop any working containers `./stop.sh`. Additionally you can run `docker stop $(docker ps -a -q)` if you still have running containers. If needed, you may even want to recreate Codespaces environment.
 - Checkout to `main` branch. Start a new branch called `monitoring` from it. 
 - Run `make build`.
+- Start the application by running `./start.sh` command.
 
 
 ### Monitoring stack
