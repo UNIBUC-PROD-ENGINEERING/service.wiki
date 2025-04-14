@@ -13,7 +13,7 @@ The purpose of this lab is to:
 ### Prerequisites
 
 - Stop any working containers `./stop.sh`. Additionally you can run `docker stop $(docker ps -a -q)` if you still have running containers.
-- Checkout to `main` branch. Start a new branch called `monitoring` from it.
+- Checkout to `main` branch. Start a new branch called `monitoring` from it. If needed, you may even want to recreate Codespaces environment.
 - Run `make build`.
 
 
