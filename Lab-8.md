@@ -63,7 +63,7 @@ Note: the monitoring system can be further extended with a large variety of [oth
 
 #### A. Become familiar with the monitoring stack
 
-> [!WARNING]
+> [!IMPORTANT] 
 > If you don't found any of the mentioned ports under `Ports` section in Codespaces, you need to add it.
 > `Add port` and write the port number, then open in Browser.
 
@@ -96,24 +96,27 @@ Explore:
 
 #### B. Instrument your application with custom metrics
 
-1. Inspect the following [changes](https://github.com/UNIBUC-PROD-ENGINEERING/service/pull/151/files) applied to the original hello world Spring boot app:
-- expose metrics in the OpenMetrics format from within the application by setting in `application.properties`
+> [!IMPORTANT] 
+> Inspect the following [changes](https://github.com/UNIBUC-PROD-ENGINEERING/service/pull/151/files) applied to the original hello world. Those will be needed for starting the application and exposing the metrics.
+
+1. Spring boot app:
+- Expose metrics in the OpenMetrics format from within the application by setting in `application.properties`
   ```properties
   management.endpoint.prometheus.enabled=true
   management.endpoints.web.exposure.include=info,health,prometheus
   ```
 
-option A
+- Option A
   - define the @EnableAspectJAutoProxy MetricsAOP.java class
   - add annotations around controllers @Timed/@Counted
 
-option B (preferred)  
+- Option B (preferred)  
   - define a metrics registry
   - instrument your code with metrics: defining and invoking these in your codebase where you see fit **(at least 5)**.
 
 2. Apply the above changes to your project
 
-3. Rebuild and run your application with the above changes
+3. Rebuild using `make build` and re-run your application with the above changes using `./stop.sh` then `./start.sh`
 
 4. Inspect the following application endpoint [http://localhost:8080/actuator/prometheus](http://localhost:8080/actuator/prometheus). It should display metrics in the OpenMetrics exposition format, resembling
    ```properties
@@ -125,9 +128,9 @@ option B (preferred)
    # TYPE http_server_requests_seconds summary
    ```
 
-5. Open the Prometheus Server > Graph (port 9090 /graph) and write down a metric/your custom metric. It should be plotted and viewable in a time series fashion
+5. Open the Prometheus Server (port 9090 and `/graph`) and write down a `metric/your_custom_metric_name` and search for it by pressing `Execute`. It should be plotted and viewable in a time series fashion by default in a `Table` format, but you can also view them as a `Graph`.
 
-6. Open Grafana (port 3000) and follow [this tutorial](https://grafana.com/docs/grafana/v8.4/getting-started/getting-started/#step-3-create-a-dashboard) for setting up your first dashboard
+6. Open Grafana (port 3000) and follow [this tutorial](https://grafana.com/docs/grafana/v8.4/getting-started/getting-started/#step-3-create-a-dashboard) for setting up your first dashboard. You can also see some already defined dashboards which can be found under `Dashboards` section.
 
 #### C. Instrument your application with custom logs [Bonus]
 
