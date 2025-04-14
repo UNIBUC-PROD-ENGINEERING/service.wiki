@@ -12,6 +12,7 @@ The purpose of this lab is to:
 
 ### Prerequisites
 
+- Stop any working containers `./stop.sh`. Additionally you can run `docker stop $(docker ps -a -q)` if you still have running containers.
 - Checkout to `main` branch. Start a new branch called `monitoring` from it.
 - Run `make build`.
 
@@ -61,16 +62,20 @@ Note: the monitoring system can be further extended with a large variety of [oth
 
 #### A. Become familiar with the monitoring stack
 
+> [!WARNING]
+> If you don't found any of the mentioned ports under `Ports` section in Codespaces, you need to add it.
+> `Add port` and write the port number, then open in Browser.
+
 Explore:
 
-1. Prometheus UI available at port 9090
+1. Prometheus UI available at port 9090 
 - a Alerts (alerts definition)
 - b Graph (PromQL)
 - c Status -> TSDB Status (stats about underlying time series database)
 - d Status -> Configuration (configuration info for prometheus server)
 - e Status -> Targets (target OpenMetrics exporters to scrape in a pull fashion)
 
-2. Grafana UI available at port 3000
+2. Grafana UI available at port 3000 
 
 - a Dashboards -> containers / Cadvisor exporter
 - b Dashboards -> app / SpringBoot APM Dashboard -> currently has no data
