@@ -12,7 +12,7 @@ The purpose of this lab is to:
 
 ### Prerequisites
 
-- Go back to commit `06c56b407797f706bf490d773b1e8dbb0fac6bc8`. Start a new branch from it.
+- Checkout to `main` branch. Start a new branch called `monitoring` from it.
 - Run `make build`.
 
 
