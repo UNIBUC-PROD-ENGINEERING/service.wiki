@@ -70,18 +70,18 @@ Note: the monitoring system can be further extended with a large variety of [oth
 Explore:
 
 1. Prometheus UI available at port 9090 
-- a Alerts (alerts definition)
-- b Graph (PromQL)
-- c Status -> TSDB Status (stats about underlying time series database)
-- d Status -> Configuration (configuration info for prometheus server)
-- e Status -> Targets (target OpenMetrics exporters to scrape in a pull fashion)
+- a. Alerts (alerts definition)
+- b. Graph (PromQL)
+- c. Status -> TSDB Status (stats about underlying time series database)
+- d. Status -> Configuration (configuration info for prometheus server)
+- e. Status -> Targets (target OpenMetrics exporters to scrape in a pull fashion)
 
 2. Grafana UI available at port 3000 
 
-- a Dashboards -> containers / Cadvisor exporter
-- b Dashboards -> app / SpringBoot APM Dashboard -> currently has no data
-- c Dashboards -> app / Hello App Monitoring -> currently has no data
-- d Configuaration -> Datasources
+- a. Dashboards -> containers / Cadvisor exporter
+- b. Dashboards -> app / SpringBoot APM Dashboard -> currently has no data
+- c. Dashboards -> app / Hello App Monitoring -> currently has no data
+- d. Configuaration -> Datasources
  
 3. cAdvisor UI available at port 8081 /containers
 - also check port 8081/metrics
@@ -90,9 +90,9 @@ Explore:
 - also check port 9001 /metrics
 
 5. Alert Manager UI available at port 9093
-- a Alerts
-- b Silences
-- c Status -> Config
+- a. Alerts
+- b. Silences
+- c. Status -> Config
 
 #### B. Instrument your application with custom metrics
 
