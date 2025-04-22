@@ -2,7 +2,7 @@
 
 One of the most important aspects in the software lifecycle is instrumenting systems with accurate telemetry (metrics, logs and traces). This provides the ability to monitor various layers, observe trends and make informed decisions which lead to a faster mitigation when system faults occur.
 
-Telemetry is instrumental not only for live systems, as it improves the overall visibility and understanding of the operator. It should be a core part of your initial system design and should be used during end-to-end functional and non-functional testing as well.
+Telemetry is instrumental not only for live systems, as it improves the overall visibility and understanding of the operator. It should also be a core part of your initial system design, and used during end-to-end functional and non-functional testing as well.
 
 ### Scope
 
@@ -12,7 +12,7 @@ The purpose of this lab is to:
 
 ### Prerequisites
 
-- Stop any working containers `./stop.sh`. Additionally you can run `docker stop $(docker ps -a -q)` if you still have running containers. If needed, you may even want to recreate Codespaces environment.
+- Stop any working containers `./stop.sh`. Additionally you can run `docker stop $(docker ps -a -q)` if you still have running containers. If needed, you may even want to recreate your Codespaces environment.
 - Checkout to `main` branch. Start a new branch called `monitoring` from it. 
 - Run `make build`.
 - Start the application by running `./start.sh` command.
@@ -25,19 +25,19 @@ The purpose of this lab is to:
 ![high-level-monitoring-diagram](https://user-images.githubusercontent.com/4939140/161748536-aed7ec67-e8dc-4644-bd21-cb9d8a7373b6.png)
 
 - start monitoring stack
-  ```
+  ```bash
   ./start_with_monitoring.sh
   ```
 
 - stop monitoring stack
-  ```
+  ```bash
   ./stop_with_monitoring.sh
   ```
 
 #### FAQ
 
 The monitoring stack is a distributed system which requires several containers to spin up.
-If you encounter general slowness in your work environment make sure you're not using the standard environment with 2 CPUs.
+If you encounter general slowness in your work environment, make sure you're not using the standard environment with 2 CPUs - select a higher amount such as 4 CPUs.
 
 #### Breakdown
 
@@ -64,7 +64,7 @@ Note: the monitoring system can be further extended with a large variety of [oth
 #### A. Become familiar with the monitoring stack
 
 > [!IMPORTANT] 
-> If you don't found any of the mentioned ports under `Ports` section in Codespaces, you need to add it.
+> If you don't find any of the mentioned ports under `Ports` section in Codespaces, you need to add them.
 > `Add port` and write the port number, then open in Browser.
 
 Explore:
