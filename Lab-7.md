@@ -1,6 +1,6 @@
 ## Overview
-In this lab you will work on previously installed and configured Jenkins instance. 
-We will use environment credentials for masking sensitive data such as user and password and push new images with different tags in Docker Hub.
+In this lab you will work on the previously installed and configured Jenkins instance. 
+We will use environment credentials for masking sensitive data, such as user and password, then push new images with different tags in Docker Hub.
 Finally we will fetch an image version from Docker Hub and deploy our application from a Jenkins pipeline.
 Lastly as an extra mile we will perform a series of steps for deploying our application in a K8s cluster.
 
@@ -10,7 +10,7 @@ Lastly as an extra mile we will perform a series of steps for deploying our appl
 In order to provide continuous delivery of new software, we need to add the tag with the new release version that the Jenkins build creates for new code to the git repository. This way, we will ensure that next time a new version of the image will be created.
 - [Do this only if it was not done in the last lab.] Add a new secret in Jenkins named `github_token`. It will be used to push to your git repository. See [here](https://techglimpse.com/git-push-github-token-based-passwordless/) instructions about how to create one.
 - Add a new environment variable in Jenkinsfile your previously created file called `GITHUB_TOKEN` that reads from the previous created secret:
-```bash
+```groovy
  environment {
         DOCKER_PASSWORD = credentials("docker_password")
         GITHUB_TOKEN = credentials("github_token")
@@ -20,7 +20,7 @@ In order to provide continuous delivery of new software, we need to add the tag 
 OBS: you can use the following documentation https://www.jenkins.io/doc/book/pipeline/syntax/ for working with environment `credentials()` function to extract the `USERNAME` and `PASSWORD` and go to `Example 7. Username and Password Credentials` paragraph
 
 - Change the existing `git tag` commands - add a `| sort --version-sort | tail -1`. This way the command will fetch only the latest tag. Also, change the definitions to environment variables. E.g.
-```bash
+```groovy
 script {
    sh([script: 'git fetch --tag', returnStdout: true]).trim()
    env.MAJOR_VERSION = sh([script: 'git tag | sort --version-sort | tail -1 | cut -d . -f 1', returnStdout: true]).trim()
@@ -30,7 +30,7 @@ script {
 }
 ```
 - Add the following two commands in Jenkinsfile under the steps from the stage that pushes the artifact to docker hub:
-```bash
+```groovy
 sh "git tag ${env.IMAGE_TAG}"
 sh "git push https://$GITHUB_TOKEN@github.com/<YOUR_ORG>/service.git ${env.IMAGE_TAG}"
 ```
@@ -53,7 +53,7 @@ image: alinaeftn/hello-img:${IMAGE_TAG}
 ```
 - Remove the `build .` step for service `hello` from `docker-compose.yml`.
 - Add a new stage in Jenkinsfile that executes `"IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d hello mongo"`
-- Before running the pipeline kill the currently running container for your application and for database. Do not use `./stop.sh` because that will stop jenkins also. Also be careful not to kill jenkins by yourself. 
+- Before running the pipeline kill the currently running container for your application and for database. Do not use `./stop.sh` because that will also stop Jenkins. Also be careful not to kill Jenkins by yourself. 
 ```bash
 docker ps           #get container id
 docker kill <id>    #kill the container
@@ -65,7 +65,7 @@ You should observe that the 2 containers (application and database) are recreate
 ### 3. Run the integration tests
  
 - Add a new stage in Jenkinsfile that executes `./gradlew testIT`.
-- Because the containers start in Jenkins `localhost` is not recognized and has to be replaced with `host.docker.internal` in all configs, at least in the following places: 
+- Because the containers start in Jenkins, `localhost` is not recognized and has to be replaced with `host.docker.internal` in all configs, at least in the following places:
   - `src/main/resources/application.properties`
   - IT test class
 
@@ -73,8 +73,8 @@ You should observe that the 2 containers (application and database) are recreate
 
 By this point you should have the following:
 - Build & Test stage
-- Another stage which creates new versions for `App` and pushes inside DockerHub
-- One container with `App` started locally which use latest image for `App` from DockerHub for deployment
+- Another stage which creates new versions for `App` and pushes inside Docker Hub
+- One container with `App` started locally which use latest image for `App` from Docker Hub for deployment
 - One container for Database started locally
 - Integration tests executed inside Jenkins pipeline
 
@@ -92,7 +92,7 @@ minikube start
 ```
 2. Check the kubernetes files from `infrastructure/kubernetes/` directory. Update the container config from hello.yaml as follows:
 - Change `image: robertpoziumschi/hello-img-pipeline:v1.2.0` with your repository and image name and version. The version needs to be updated every time a commit is pushed to main.
-Note: There are some templating scripts for this in order to avoid editing the manifests files each time, [Helm](https://helm.sh/) is one of them and the most popular in Kubernetes world.
+Note: There are some templating scripts for this in order to avoid editing the manifests files each time, [Helm](https://helm.sh/) is one of them and the most popular in the Kubernetes world.
 
 #### Steps:
 0. Kill again the currently running container for your application and for database, if still running.
