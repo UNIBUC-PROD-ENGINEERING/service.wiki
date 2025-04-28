@@ -23,7 +23,7 @@ You will:
 1. Access Grafana (hint: the Grafana service runs on port 3000)
 2. Create a new Dashboard
     * `Dashboards` -> `New` -> `New dashboard` -> `Add visualization` 
-4. Select Prometheus as datasource for the panel, and select the metric you want to plot (e.g. `hello_info_count_total`). Save the dashboard.
+4. Select Prometheus as datasource for the panel, and select the metric you want to plot (e.g. `hello_greeting_count_total`). Save the dashboard.
     * You can also use the Metric Browser to search or select metrics.
 
 
