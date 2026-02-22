@@ -955,6 +955,7 @@ jacocoTestReport {
 		classDirectories.setFrom(files(classDirectories.files.collect {
 			fileTree(dir: it, exclude: [
 				'**/config/**',
+				'**/exception/**',
 				'**/model/**',
 				'**/repository/**',
 				'**/request/**',
