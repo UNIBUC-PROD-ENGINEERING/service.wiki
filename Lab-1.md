@@ -37,15 +37,15 @@ This entire section can be started in the lab and completed as homework before L
    - Organize into teams of **3 people**
    - Choose a creative team name that reflects your project or team spirit
 
-2. **Fill in the [teams assignment form](TBD)**
+2. **Fill in the [teams assignment form](https://docs.google.com/spreadsheets/d/1ICpgSLfLecEJhuuieBaD7i1gFtrUp62JFol5BXfCvfM/edit?usp=sharing)**
 
 3. **Choose your lab time slot**
    - All team members must attend the same lab session
    - Available slots:
-     - Gr_1, TBD
-     - Gr_2, TBD
-     - Gr_3, TBD
-     - Gr_4, TBD
+     - Gr_1, Marti, 08:00-10:00
+     - Gr_2, Marti, 10:00-12:00
+     - Gr_3, Miercuri, 08:00-10:00
+     - Gr_4, Miercuri, 10:00-12:00
 
 
 ### Task 1.2: Project Selection
