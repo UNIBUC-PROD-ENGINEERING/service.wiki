@@ -2,15 +2,17 @@ Welcome to the Production Engineering wiki!
 
 ## Team
 
-* [Alin Grigorescu](mailto:agrigorescu@adobe.com)
+Course:
+* [Cristina Șerban](mailto:bratu@adobe.com)
+* [Mihai Bălan](mailto:mibalan@adobe.com)
+
+Labs
 * [Anca David](mailto:ancad@adobe.com)
-* [Andrei Moiceanu](mailto:amoiceanu@adobe.com)
 * [Cristi Catana](mailto:ccatana@adobe.com)
 * [Cristi Mărgineanu](mailto:marginea@adobe.com)
 * [Cristina Buciu](mailto:buciu@adobe.com)
-* [Cristina Șerban](mailto:bratu@adobe.com)
-* [Mihai Bălan](mailto:mibalan@adobe.com)
 * [Radu Dumitru](mailto:radud@adobe.com)
+* [Tudor Ilie](mailto:tilie@adobe.com)
 * [Victor Grigoriu](mailto:grigoriu@adobe.com)
 
 ## Schedule
