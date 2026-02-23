@@ -1442,9 +1442,9 @@ You'll be evaluated on:
 
 ---
 
-## Part 9: Team Discussion and Planning
+## Part 11: Team Discussion and Planning
 
-### Task 9.1: Team Sync (During Lab)
+### Task 11.1: Team Sync (During Lab)
 
 Allocate ~5 minutes per team to discuss with the teaching assistant:
 
