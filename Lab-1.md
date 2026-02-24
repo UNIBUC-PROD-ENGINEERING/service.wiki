@@ -45,6 +45,7 @@ This entire section can be started in the lab and completed as homework before L
      - Gr_1, Miercuri, 08:00-10:00 (L-404)
      - Gr_2, Miercuri, 10:00-12:00 (L-404)
      - Gr_3, Marti, 08:00-10:00 (L-509)
+     - Gr_4, Marti, 10:00-12:00 (L-404)
 
 
 ### Task 1.2: Project Selection
