@@ -42,10 +42,9 @@ This entire section can be started in the lab and completed as homework before L
 3. **Choose your lab time slot**
    - All team members must attend the same lab session
    - Available slots:
-     - Gr_1, Marti, 08:00-10:00
-     - Gr_2, Marti, 10:00-12:00
-     - Gr_3, Miercuri, 08:00-10:00
-     - Gr_4, Miercuri, 10:00-12:00
+     - Gr_1, Miercuri, 08:00-10:00 (L-404)
+     - Gr_2, Miercuri, 10:00-12:00 (L-404)
+     - Gr_3, Marti, 08:00-10:00 (L-509)
 
 
 ### Task 1.2: Project Selection
