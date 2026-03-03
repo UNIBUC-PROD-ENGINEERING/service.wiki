@@ -592,7 +592,7 @@ public interface UserRepository extends MongoRepository<UserEntity, String> {
 
 ### Task 7.2: Analyzing UserController
 
-Open [src/main/java/ro/unibuc/hello/controller/UserController.java](https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/src/main/java/ro/unibuc/hello/controller/UserController.java)
+Open [src/main/java/ro/unibuc/prodeng/controller/UserController.java](https://github.com/UNIBUC-PROD-ENGINEERING/service/blob/main/src/main/java/ro/unibuc/prodeng/controller/UserController.java)
 
 Let's break down each endpoint:
 
