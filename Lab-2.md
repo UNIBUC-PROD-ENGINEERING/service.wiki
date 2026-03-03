@@ -1412,7 +1412,7 @@ DELETE http://localhost:8080/api/books/{{createBook.response.body.id}}
 By the next lab, each team must have:
 
 1. ✅ **Begun work on implementing one feature per member (to be finalised in lab 4)**
-   - Aim to implement half of total changes by lab 3, which will mainly be meant for code / project review and feedback
+   - Aim to implement partial functionality (IE at least one endpoint) by lab 3, which will mainly be meant for code / project review and feedback. End goal by lab 4 will be at least 4 endpoints per feature
    - All layers: Entity, Repository, Service, Controller
    - Proper validation and error handling
 
