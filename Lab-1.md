@@ -163,7 +163,7 @@ Watch this quick introduction to GitHub Codespaces for this course:
 
 [![GitHub Codespaces intro](https://img.youtube.com/vi/-9ePlxz03kg/0.jpg)](https://www.youtube.com/watch?v=-9ePlxz03kg "GitHub Codespaces intro")
 
-Only difference is that the `/hello-world` endpoint in the video is no longer present, but you can instead test the app after starting it by navigating to `/api/users` instead.
+Only difference is that the `/hello-world` endpoint in the video is no longer present, but you can test the app after starting it by navigating to `/api/users` instead.
 
 > **Note:** Lab support for local development will be offered on a best-effort basis due to the complexity of different local setups. We strongly recommend using Codespaces.
 
