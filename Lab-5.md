@@ -753,10 +753,11 @@ jmeter
 4. Configure HTTP Request:
    - **Name:** Create User Request
    - **Protocol:** http
-   - **Server Name:** localhost
+   - **Server Name:** localhost (or, if you're using Codespaces, get the hostname from the Ports tab or via `echo "$CODESPACE_NAME-8080.app.github.dev"`)
    - **Port:** 8080
    - **HTTP Request:** POST
    - **Path:** /api/users
+   - **Redirect Automatically** instead of the default _Follow Redirects_
    - **Body Data:**
    ```json
    {
