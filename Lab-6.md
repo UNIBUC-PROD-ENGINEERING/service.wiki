@@ -30,7 +30,7 @@ Congratulations! Now you have your own Jenkins server.
 
 #### 0. Gradle & JDK setup
 There are two more step required in order to advance this lab: First, install Gradle on the Jenkins container.
-- Go to `Manage Jenkins`(top right wheel or ad /manage to URI) -> `Tools` -> `Add Gradle`
+- Go to `Manage Jenkins`(top right wheel or add `/manage` to URI) -> `Tools` -> `Add Gradle`
 - Select version `Gradle 8.13` (last stable). Give a suggesting name for the install, such as `gradle-8`.
 
 > IMPORTANT: Leave the `Install automatically` button checked. Jenkins will later install Gradle when you first run your Jenkins job.
