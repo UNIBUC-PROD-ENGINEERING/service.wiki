@@ -37,7 +37,7 @@ There are two more step required in order to advance this lab: First, install Gr
 - Select `Save` at the button of the page
 
 Now, install JDK21:
-- Go to `Manage Jenkins` -> `Tools` -> `JDK installations` -> `Add JDK`
+- Go to `Manage Jenkins`(top right wheel or add `/manage` to URI) -> `Tools` -> `JDK installations` -> `Add JDK`
 - Give a suggesting name for the install, such as `jdk21`.
 - Check `Install automatically` -> `Add installer` -> `Extract *.zip/.*tar.gz`.
 - For download URL use `https://cdn.azul.com/zulu/bin/zulu21.40.17-ca-jdk21.0.6-linux_x64.tar.gz`.
