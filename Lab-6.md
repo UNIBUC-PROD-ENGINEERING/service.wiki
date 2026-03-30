@@ -46,7 +46,7 @@ Now, install JDK21:
 - Select `Save` at the button of the page
 
 #### 1. Add a job that will build the image
-- Go to `Dashboard`. Select `New item` and select `Folder` and give it a name `Ok`. Save the default folder settings.
+- Go to `Dashboard`(or click on `Jenkins` top left icon). Select `New item` and select `Folder` and give it a name `Ok`. Save the default folder settings.
 - Inside created folder hit `New item` again and select `Freestyle project`, give it a name and press `Ok`.
 - Inside `Freestyle Project` -> Go to `Source Code Management` -> Select `Git` -> `Repositories` -> `Repository URL` and add the git URL for your hello service.
 - Configure the new job to build git `jenkins` branch -> `Branches to build` -> replace `*/master` with `jenkins`
