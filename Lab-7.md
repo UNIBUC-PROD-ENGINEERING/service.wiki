@@ -327,6 +327,7 @@ Jenkins can collect and display test results from JUnit XML reports and HTML tes
 
 **Install the HTML Publisher plugin:**
 
+0. Go to Jenkins UI, if you are asked for `user:password` use `admin` and as password type in terminal `docker exec service-jenkins-1 cat /var/jenkins_home/secrets/initialAdminPassword`
 1. Go to **Manage Jenkins → Plugins → Available plugins**
 2. Search for **HTML Publisher**
 3. Install it and restart Jenkins if prompted
