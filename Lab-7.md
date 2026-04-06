@@ -187,7 +187,8 @@ docker exec service-jenkins-1 cat /etc/hosts | grep host.docker.internal
 
 You should see an entry mapping `host.docker.internal` to the host's IP address (e.g., `172.17.0.1`).
 
-**Deep Dive: Docker Networking Models (Click to expand)**
+<details>
+<summary><strong>Deep Dive: Docker Networking Models (Click to expand)</strong></summary>
 
 Docker supports several networking modes. Understanding them helps you debug connectivity issues:
 
@@ -208,6 +209,8 @@ With the default **bridge** network, containers can reach each other by service 
 - `--add-host` flag in `docker run` — same as `extra_hosts` but for standalone containers
 - Using the container's gateway IP directly — fragile, changes between environments
 
+</details>
+
 ---
 
 ## Part 3: Deploying with Docker Compose from Jenkins
@@ -221,7 +224,7 @@ Modify the `prod-eng` service in `docker-compose.yml`:
 ```yaml
 services:
   prod-eng:
-    image: ${DOCKER_HUB_USERNAME}/prod-eng-img:${IMAGE_TAG}
+    image: ${PROD_ENG_IMAGE:-prod-eng-img}
     # Remove the 'build: .' line — we no longer build locally
     ports:
       - 8080:8080
@@ -239,11 +242,11 @@ services:
 
 | Before                | After                                                  | Reason                                                                 |
 | --------------------- | ------------------------------------------------------ | ---------------------------------------------------------------------- |
-| `image: prod-eng-img` | `image: ${DOCKER_HUB_USERNAME}/prod-eng-img:${IMAGE_TAG}` | Pull the exact versioned image from Docker Hub                         |
+| `image: prod-eng-img` | `image: ${PROD_ENG_IMAGE:-prod-eng-img}` | Uses `PROD_ENG_IMAGE` when set by Jenkins, falls back to local `prod-eng-img` |
 | `build: .`            | *(removed)*                                            | No need to build locally — the image is already built and tested by CI |
 
 
-The `${IMAGE_TAG}` variable will be set by Jenkins at deployment time, ensuring the correct version is deployed.
+The `PROD_ENG_IMAGE` variable will be set by Jenkins at deployment time to the full Docker Hub image reference (e.g. `youruser/prod-eng-img:1.2.0`). When running locally without setting it, docker-compose falls back to the local `prod-eng-img` image, so `docker compose up` keeps working.
 
 ### Task 3.2: Add Deployment Stage to Jenkinsfile
 
@@ -258,7 +261,7 @@ stage('Deploy Application') {
                 docker ps -q --filter "name=mongo" | xargs -r docker stop
             '''
             sh """
-                IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d prod-eng mongo
+                PROD_ENG_IMAGE=${DOCKER_HUB_USERNAME}/prod-eng-img:${env.IMAGE_TAG} docker compose up -d prod-eng mongo
             """
             sleep 30
         }
@@ -273,40 +276,60 @@ stage('Deploy Application') {
 | ------------------------------------ | ----------------------------------------------------------------- |
 | `docker ps -q --filter "name=prod-eng"` | Find container IDs matching "prod-eng" (`-q` = quiet, IDs only)      |
 | `xargs -r docker stop`                  | Stop those containers (`-r` = don't run if input is empty)           |
-| `IMAGE_TAG=${env.IMAGE_TAG}`            | Pass the version tag as an environment variable to Docker Compose    |
+| `PROD_ENG_IMAGE=...`                    | Pass the full Docker Hub image reference to Docker Compose           |
 | `docker compose up -d prod-eng mongo`   | Start the `prod-eng` and `mongo` services in detached mode           |
 | `sleep 30`                           | Wait 30 seconds for the application to start and be ready         |
 
 
 **Why stop containers first?** Docker Compose will try to recreate containers if the image tag changes, but stopping them first ensures a clean deployment without port conflicts or stale containers.
 
-### Task 3.3: Add Integration Test Stage
+### Task 3.3: Adapt Integration Tests for CD
 
-After the Deploy stage, add a stage that runs integration tests against the live deployment:
+The integration tests use **Testcontainers** to spin up an ephemeral MongoDB instance. This works well for local development, but in a CD pipeline the goal is different — we want to test against the **already deployed** application and its real database, not an isolated Testcontainers instance.
 
-```groovy
-stage('Integration Tests') {
-    steps {
-        sh './gradlew testIT'
+To make this work, modify `src/test/java/ro/unibuc/prodeng/IntegrationTestBase.java` so that Testcontainers is skipped when a real MongoDB connection URL is already provided via the `MONGODB_CONECTION_URL` environment variable:
+
+```java
+static {
+    if (System.getenv("MONGODB_CONECTION_URL") == null) {
+        mongoDBContainer.start();
+    }
+}
+
+@DynamicPropertySource
+static void setProperties(DynamicPropertyRegistry registry) {
+    if (mongoDBContainer.isRunning()) {
+        String mongoUrl = "mongodb://localhost:" + mongoDBContainer.getMappedPort(27017);
+        registry.add("mongodb.connection.url", () -> mongoUrl);
     }
 }
 ```
 
-Since integration tests run inside the Jenkins container and need to connect to MongoDB and the application on the host, you need to configure the test properties to use `host.docker.internal`.
+**What changed:** Two `if` guards were added — nothing else. When `MONGODB_CONECTION_URL` is set (by Jenkins), Testcontainers is skipped and the application reads the connection URL from the environment, as it already does in `application.properties`. When running locally without the env var, Testcontainers starts as before.
 
-Update `src/test/resources/application.properties` (or the appropriate integration test configuration):
+### Task 3.4: Add Integration Test Stage
 
-```properties
-spring.data.mongodb.host=host.docker.internal
-spring.data.mongodb.port=27017
-spring.data.mongodb.database=prod-eng-db
+After the Deploy stage, add a stage that runs integration tests against the live deployment. Pass the `MONGODB_CONECTION_URL` so the tests connect to the deployed MongoDB via `host.docker.internal`:
+
+```groovy
+stage('Integration Tests') {
+    steps {
+        sh 'MONGODB_CONECTION_URL=mongodb://root:example@host.docker.internal:27017 ./gradlew testIT'
+    }
+}
 ```
 
 **Why `host.docker.internal`?** The integration test code runs inside the Jenkins container. The application and MongoDB run as separate containers on the host. From Jenkins' perspective, they are reachable at `host.docker.internal`, not `localhost`.
 
-### Task 3.4: Publish Test Results
+### Task 3.5: Publish Test Results
 
 Jenkins can collect and display test results from JUnit XML reports and HTML test reports. This gives you visibility into test outcomes directly in the Jenkins UI without reading console logs.
+
+**Install the HTML Publisher plugin:**
+
+1. Go to **Manage Jenkins → Plugins → Available plugins**
+2. Search for **HTML Publisher**
+3. Install it and restart Jenkins if prompted
 
 Update the `post` section of your Jenkinsfile:
 
@@ -315,6 +338,9 @@ post {
     always {
         junit '**/build/test-results/**/*.xml'
         publishHTML([
+            allowMissing: true,
+            alwaysLinkToLastBuild: false,
+            keepAll: true,
             reportDir: 'build/reports/tests/test',
             reportFiles: 'index.html',
             reportName: 'Test Report'
@@ -338,9 +364,12 @@ post {
 
 After a build completes, you'll see a "Test Report" link in the Jenkins build page and a test trend graph on the job page.
 
-### Task 3.5: Complete Jenkinsfile
+### Task 3.6: Complete Jenkinsfile
 
 Here is the complete Jenkinsfile with all CI and CD stages. Compare it with your Lab 6 version to see what was added:
+
+<details>
+<summary><strong>Complete Jenkinsfile (Click to expand)</strong></summary>
 
 ```groovy
 pipeline {
@@ -416,7 +445,7 @@ pipeline {
                         docker ps -q --filter "name=mongo" | xargs -r docker stop
                     '''
                     sh """
-                        IMAGE_TAG=${env.IMAGE_TAG} docker compose up -d prod-eng mongo
+                        PROD_ENG_IMAGE=${DOCKER_HUB_USERNAME}/prod-eng-img:${env.IMAGE_TAG} docker compose up -d prod-eng mongo
                     """
                     sleep 30
                 }
@@ -425,7 +454,7 @@ pipeline {
 
         stage('Integration Tests') {
             steps {
-                sh './gradlew testIT'
+                sh 'MONGODB_CONECTION_URL=mongodb://root:example@host.docker.internal:27017 ./gradlew testIT'
             }
         }
 
@@ -443,6 +472,9 @@ pipeline {
         always {
             junit '**/build/test-results/**/*.xml'
             publishHTML([
+                allowMissing: true,
+                alwaysLinkToLastBuild: false,
+                keepAll: true,
                 reportDir: 'build/reports/tests/test',
                 reportFiles: 'index.html',
                 reportName: 'Test Report'
@@ -453,12 +485,14 @@ pipeline {
 }
 ```
 
+</details>
+
 Replace `YOUR_DOCKERHUB_USERNAME` and `YOUR-ORG/service.git` with your actual values.
 
 **Commit and push:**
 
 ```bash
-git add infrastructure/Jenkinsfile docker-compose.yml
+git add infrastructure/Jenkinsfile docker-compose.yml src/test/java/ro/unibuc/prodeng/IntegrationTestBase.java
 git commit -m "[CD] Add deployment and integration test stages"
 git push origin jenkins
 ```
@@ -474,7 +508,8 @@ After the pipeline succeeds, open the Jenkins build page and explore:
 3. Look at the test trend graph — how many tests passed?
 4. Check Docker Hub for the new image version
 
-**Troubleshooting: Deployment Stage Failures (Click to expand)**
+<details>
+<summary><strong>Troubleshooting: Deployment Stage Failures (Click to expand)</strong></summary>
 
 **"Cannot connect to the Docker daemon":**
 
@@ -496,6 +531,8 @@ After the pipeline succeeds, open the Jenkins build page and explore:
 **"No such service: prod-eng":**
 
 - The service name in your `docker-compose.yml` must match `prod-eng`. Verify the service name and adjust the stage accordingly.
+
+</details>
 
 ---
 
@@ -698,24 +735,33 @@ Minikube supports multiple drivers (Docker, VirtualBox, HyperKit, etc.) and come
 
 ### Task 5.2: Installation
 
-**Linux:**
+Minikube and `kubectl` are not pre-installed in GitHub Codespaces. Follow the instructions for your platform:
+
+**Linux / GitHub Codespaces:**
 
 ```bash
+# Install minikube
 curl -LO https://storage.googleapis.com/minikube/releases/latest/minikube-linux-amd64
 sudo install minikube-linux-amd64 /usr/local/bin/minikube
 rm minikube-linux-amd64
+
+# Install kubectl
+curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
+sudo install kubectl /usr/local/bin/kubectl
+rm kubectl
 ```
 
 **macOS:**
 
 ```bash
-brew install minikube
+brew install minikube kubectl
 ```
 
 Verify the installation:
 
 ```bash
 minikube version
+kubectl version --client
 ```
 
 ### Task 5.3: Starting the Cluster
@@ -774,10 +820,11 @@ kubectl <verb> <resource> [flags]
 | `apply`    | Create or update from file   | `kubectl apply -f manifest.yaml`       |
 | `delete`   | Remove resources             | `kubectl delete pod my-pod`            |
 | `logs`     | View container logs          | `kubectl logs my-pod`                  |
-| `exec`     | Run a command in a container | `kubectl exec -it my-pod -- /bin/bash` |
+| `exec`     | Run a command in a container | `kubectl exec -it my-pod -- /bin/sh` |
 
 
-**kubectl Cheat Sheet (Click to expand)**
+<details>
+<summary><strong>kubectl Cheat Sheet (Click to expand)</strong></summary>
 
 **Cluster Information:**
 
@@ -799,7 +846,7 @@ kubectl describe pod <name>             # Detailed pod info + events
 kubectl logs <name>                     # View stdout logs
 kubectl logs <name> -f                  # Follow/stream logs
 kubectl logs <name> --previous          # Logs from previous crashed container
-kubectl exec -it <name> -- /bin/bash    # Interactive shell
+kubectl exec -it <name> -- /bin/sh      # Interactive shell
 kubectl port-forward <name> 8080:8080   # Forward local port to pod port
 ```
 
@@ -832,6 +879,8 @@ kubectl delete -f manifest.yaml         # Delete resources defined in file
 kubectl delete pod <name>               # Delete a specific pod
 kubectl delete deployment <name>        # Delete a deployment (and its pods)
 ```
+
+</details>
 
 ---
 
@@ -960,7 +1009,7 @@ spec:
               value: local
             - name: MONGODB_CONECTION_URL
               value: mongodb://root:example@mongo:27017/
-          image: robertpoziumschi/prod-eng-img-pipeline:v1.2.0
+          image: YOUR_DOCKERHUB_USERNAME/prod-eng-img:YOUR_VERSION  # ⚠️ Replace with your image
           name: prod-eng
           ports:
             - containerPort: 8080
@@ -988,7 +1037,7 @@ spec:
 | Aspect                      | MongoDB                      | Application                                               |
 | --------------------------- | ---------------------------- | --------------------------------------------------------- |
 | Service type                | `ClusterIP` (internal only)  | `LoadBalancer` (external access)                          |
-| Image                       | `mongo:5.0.2` (public image) | `robertpoziumschi/prod-eng-img-pipeline:v1.2.0` (your image) |
+| Image                       | `mongo:5.0.2` (public image) | `YOUR_DOCKERHUB_USERNAME/prod-eng-img:YOUR_VERSION` (your image) |
 | Port                        | `27017`                      | `8080`                                                    |
 | Connects to other services? | No                           | Yes — connects to MongoDB via `MONGODB_CONECTION_URL`     |
 
@@ -1210,10 +1259,11 @@ kubectl get events --sort-by=.metadata.creationTimestamp
 **Shell into a running pod:**
 
 ```bash
-kubectl exec -it $(kubectl get pod -l prod-eng-service=prod-eng -o jsonpath='{.items[0].metadata.name}') -- /bin/bash
+kubectl exec -it $(kubectl get pod -l prod-eng-service=prod-eng -o jsonpath='{.items[0].metadata.name}') -- /bin/sh
 ```
 
-**Common Debugging Scenarios (Click to expand)**
+<details>
+<summary><strong>Common Debugging Scenarios (Click to expand)</strong></summary>
 
 **Pod stuck in `Pending`:**
 
@@ -1238,6 +1288,8 @@ kubectl exec -it $(kubectl get pod -l prod-eng-service=prod-eng -o jsonpath='{.i
 - Check: `kubectl get endpoints <service-name>` → are there endpoints?
 - If no endpoints: labels on pods don't match the Service selector
 - If endpoints exist: try `kubectl port-forward pod/<name> 8080:8080` to bypass the Service
+
+</details>
 
 ### Task 7.5: Cleanup
 
@@ -1269,7 +1321,8 @@ minikube delete
 
 ---
 
-**Advanced Kubernetes Topics (Click to expand)**
+<details>
+<summary><strong>Advanced Kubernetes Topics (Click to expand)</strong></summary>
 
 ### Namespaces
 
@@ -1386,6 +1439,7 @@ containers:
 | `250m` CPU     | 250 millicores = 0.25 CPU cores                                                   |
 | `256Mi` memory | 256 mebibytes of RAM                                                              |
 
+</details>
 
 ---
 
@@ -1460,7 +1514,8 @@ By the next lab, each team must have:
 
 ---
 
-**Summary (Click to expand)**
+<details>
+<summary><strong>Summary (Click to expand)</strong></summary>
 
 In this lab, you learned:
 
@@ -1484,6 +1539,8 @@ Your pipeline now builds, tests, publishes, deploys, and verifies your applicati
 - Kubernetes operations: **scaling**, **rolling updates**, **rollback**, and **debugging**
 
 **Next lab:** Monitoring and observability with Prometheus and Grafana.
+
+</details>
 
 ---
 
