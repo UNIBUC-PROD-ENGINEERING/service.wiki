@@ -1135,19 +1135,19 @@ minikube service prod-eng --url
 This returns a URL like `http://192.168.49.2:31234`. Use it to test your application:
 
 ```bash
-curl $(minikube service prod-eng --url)/hello-world
+curl $(minikube service prod-eng --url)/hello-world or curl $(minikube service prod-eng --url)/api/users
 ```
 
 Alternatively, use port forwarding to access the service on `localhost`:
 
 ```bash
-kubectl port-forward service/prod-eng 8080:8080
+kubectl port-forward service/prod-eng 8070:8080
 ```
 
 Then in another terminal:
 
 ```bash
-curl http://localhost:8080/hello-world
+curl http://localhost:8070/hello-world or curl http://localhost:8070/api/users
 ```
 
 **Exercise:**
